@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="auto">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>IPT — Cartilha do aluno · Inglês para Todos</title>
+<meta name="description" content="Guia interativo para aprender a usar o app IPT (inglês básico, do zero ao A2): baixar, abrir, tour das telas, plano de estudo, voz e microfone, dúvidas, teste e backup.">
+<meta name="author" content="Carlos Alberto Reis">
+<style>
+:root{
+  --bg:#f6f7f4;--surface:#ffffff;--surface2:#eef1ec;--ink:#1d2421;--muted:#5b6761;--line:#d9dfd8;
+  --brand:#1f6f5c;--brand-ink:#ffffff;--brand-soft:#dff0ea;--accent:#b4531f;--accent-soft:#f8e6da;
+  --ok:#1f7a45;--ok-soft:#dcf1e3;--warn:#946200;--warn-soft:#fbefcf;--bad:#b3261e;--bad-soft:#f9dedc;
+  --hl-con:#cfe9d8;--hl-rep:#fbe9a8;--hl-inf:#f6c9c4;--hl-cli:#f4d3a8;--hl-err:#f1b7c4;--hl-pes:#d9cdf0;
+  --shadow:0 1px 2px rgba(0,0,0,.06),0 4px 14px rgba(0,0,0,.05);--radius:12px;
+  --fs:16px;
+}
+:root[data-theme="dark"]{
+  --bg:#111613;--surface:#1a211d;--surface2:#222b26;--ink:#e8eee9;--muted:#9aa8a0;--line:#2f3a34;
+  --brand:#4fc3a1;--brand-ink:#08241b;--brand-soft:#1d3a30;--accent:#f0a06a;--accent-soft:#3a2819;
+  --ok:#62d08a;--ok-soft:#1a3a27;--warn:#e8b84a;--warn-soft:#3b3014;--bad:#ff8a80;--bad-soft:#40201e;
+  --hl-con:#25503a;--hl-rep:#5a4c14;--hl-inf:#5a2a26;--hl-cli:#5a3a16;--hl-err:#5a1f30;--hl-pes:#3d2f66;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 4px 14px rgba(0,0,0,.3);
+}
+@media (prefers-color-scheme:dark){
+  :root[data-theme="auto"]{
+    --bg:#111613;--surface:#1a211d;--surface2:#222b26;--ink:#e8eee9;--muted:#9aa8a0;--line:#2f3a34;
+    --brand:#4fc3a1;--brand-ink:#08241b;--brand-soft:#1d3a30;--accent:#f0a06a;--accent-soft:#3a2819;
+    --ok:#62d08a;--ok-soft:#1a3a27;--warn:#e8b84a;--warn-soft:#3b3014;--bad:#ff8a80;--bad-soft:#40201e;
+    --hl-con:#25503a;--hl-rep:#5a4c14;--hl-inf:#5a2a26;--hl-cli:#5a3a16;--hl-err:#5a1f30;--hl-pes:#3d2f66;
+    --shadow:0 1px 2px rgba(0,0,0,.4),0 4px 14px rgba(0,0,0,.3);
+  }
+}
+*{box-sizing:border-box}
+html{font-size:var(--fs)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;line-height:1.55}
+h1,h2,h3,h4{line-height:1.25;margin:0 0 .5em}
+a{color:var(--brand)}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
+
+/* header */
+.top{position:sticky;top:0;z-index:30;background:var(--surface);border-bottom:1px solid var(--line);box-shadow:var(--shadow)}
+.top-in{max-width:1220px;margin:0 auto;padding:.6rem 1rem;display:flex;gap:.8rem;align-items:center;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:.6rem;text-decoration:none;color:var(--ink)}
+.logo b{display:grid;place-items:center;width:2.4rem;height:2.4rem;border-radius:10px;background:var(--brand);color:var(--brand-ink);font-weight:800;letter-spacing:.5px}
+.logo span{display:block;font-size:.8rem;color:var(--muted);font-weight:500}
+.logo strong{display:block;font-size:1.05rem}
+.top .sp{flex:1}
+nav.tabs{max-width:1220px;margin:0 auto;padding:0 1rem .5rem;display:flex;gap:.3rem;overflow-x:auto;scrollbar-width:thin}
+nav.tabs button{white-space:nowrap;border:1px solid transparent;background:transparent;padding:.45rem .8rem;border-radius:999px;cursor:pointer;color:var(--muted);font-weight:600}
+nav.tabs button:hover{background:var(--surface2)}
+nav.tabs button[aria-selected="true"]{background:var(--brand);color:var(--brand-ink)}
+main{max-width:1220px;margin:0 auto;padding:1rem}
+footer{max-width:1220px;margin:2rem auto 1rem;padding:1rem;border-top:1px solid var(--line);color:var(--muted);font-size:.85rem;display:flex;gap:1rem;flex-wrap:wrap;justify-content:space-between;align-items:center}
+
+/* controls */
+.btn{display:inline-flex;align-items:center;gap:.4rem;border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:.5rem .85rem;border-radius:9px;cursor:pointer;font-weight:600;text-decoration:none}
+.btn:hover{background:var(--surface2)}
+.btn.primary{background:var(--brand);border-color:var(--brand);color:var(--brand-ink)}
+.btn.primary:hover{filter:brightness(1.07)}
+.btn.danger{border-color:var(--bad);color:var(--bad)}
+.btn.danger:hover{background:var(--bad-soft)}
+.btn.small{padding:.3rem .6rem;font-size:.85rem}
+.btn[disabled]{opacity:.5;cursor:not-allowed}
+.row{display:flex;gap:.5rem;flex-wrap:wrap;align-items:center}
+.row.end{justify-content:flex-end}
+.grow{flex:1}
+input[type=text],input[type=number],input[type=search],select,textarea{width:100%;padding:.55rem .7rem;border:1px solid var(--line);border-radius:9px;background:var(--surface);}
+textarea{resize:vertical;min-height:90px}
+label{display:block;font-weight:600;font-size:.88rem;margin:.6rem 0 .25rem}
+label.inline{display:inline-flex;gap:.4rem;align-items:center;font-weight:500;margin:0}
+input[type=range]{width:100%}
+input[type=checkbox]{width:1.1rem;height:1.1rem;accent-color:var(--brand)}
+
+/* cards & grid */
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:1rem;box-shadow:var(--shadow)}
+.card h2,.card h3{margin-top:0}
+.grid{display:grid;gap:1rem}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1rem;align-items:start}
+.stat{display:flex;flex-direction:column;gap:.15rem}
+.stat b{font-size:1.8rem;line-height:1.1}
+.stat span{color:var(--muted);font-size:.85rem}
+.muted{color:var(--muted)}
+.small{font-size:.85rem}
+.pill{display:inline-block;padding:.1rem .55rem;border-radius:999px;background:var(--surface2);font-size:.78rem;font-weight:600;color:var(--muted)}
+.pill.ok{background:var(--ok-soft);color:var(--ok)}
+.pill.warn{background:var(--warn-soft);color:var(--warn)}
+.pill.bad{background:var(--bad-soft);color:var(--bad)}
+.bar{height:10px;border-radius:999px;background:var(--surface2);overflow:hidden}
+.bar>i{display:block;height:100%;background:var(--brand)}
+.empty{padding:1.2rem;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:var(--radius)}
+h2.sec{font-size:1.25rem}
+
+/* lessons */
+.lessons{display:grid;grid-template-columns:270px minmax(0,1fr);gap:1rem;align-items:start}
+.lsidebar{position:sticky;top:7.4rem;display:flex;flex-direction:column;gap:.35rem;max-height:calc(100vh - 9rem);overflow:auto}
+.lsidebar button{display:flex;gap:.55rem;align-items:flex-start;text-align:left;border:1px solid var(--line);background:var(--surface);padding:.55rem .7rem;border-radius:10px;cursor:pointer}
+.lsidebar button[aria-current="true"]{border-color:var(--brand);background:var(--brand-soft)}
+.lsidebar .n{flex:none;display:grid;place-items:center;width:1.7rem;height:1.7rem;border-radius:50%;background:var(--surface2);font-weight:700;font-size:.85rem}
+.lsidebar .done .n{background:var(--ok);color:#fff}
+.lesson h2{font-size:1.5rem}
+.lesson h3{margin-top:1.6em;font-size:1.15rem;color:var(--brand);border-bottom:2px solid var(--brand-soft);padding-bottom:.2rem}
+.lesson ul,.lesson ol{padding-left:1.3rem}
+.lesson li{margin:.25rem 0}
+.callout{border-left:4px solid var(--brand);background:var(--brand-soft);padding:.7rem .9rem;border-radius:0 10px 10px 0;margin:1rem 0}
+.callout.warn{border-color:var(--warn);background:var(--warn-soft)}
+.callout b.t{display:block;font-size:.78rem;text-transform:uppercase;letter-spacing:.05em;margin-bottom:.15rem}
+.example{border:1px solid var(--line);border-left:4px solid var(--accent);background:var(--accent-soft);padding:.8rem 1rem;border-radius:0 10px 10px 0;margin:1rem 0}
+.example .et{font-weight:700;color:var(--accent);margin-bottom:.4rem}
+.example p{margin:.5rem 0}
+.tablewrap{overflow-x:auto;margin:1rem 0;border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:.92rem}
+th,td{padding:.5rem .65rem;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{background:var(--surface2);font-weight:700;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+.obj li::marker{color:var(--brand)}
+details.ans{margin:.5rem 0;border:1px solid var(--line);border-radius:10px;padding:.5rem .8rem;background:var(--surface)}
+details.ans summary{cursor:pointer;font-weight:600}
+.lnav{display:flex;justify-content:space-between;gap:.5rem;margin-top:1.2rem;flex-wrap:wrap}
+
+/* lab */
+.editor{width:100%;min-height:380px;font-family:Georgia,"Times New Roman",serif;font-size:1.05rem;line-height:1.7;padding:1rem;border:1px solid var(--line);border-radius:10px;background:var(--surface);resize:vertical}
+.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:.5rem}
+.metric{background:var(--surface2);border-radius:10px;padding:.5rem .7rem}
+.metric b{display:block;font-size:1.3rem;line-height:1.2}
+.metric span{font-size:.75rem;color:var(--muted)}
+.metric.ok b{color:var(--ok)}.metric.bad b{color:var(--bad)}.metric.warn b{color:var(--warn)}
+.timer{font-variant-numeric:tabular-nums;font-weight:800;font-size:1.3rem;padding:.2rem .7rem;border-radius:9px;background:var(--surface2)}
+.timer.low{background:var(--bad-soft);color:var(--bad)}
+.checks{list-style:none;padding:0;margin:0}
+.checks li{display:flex;gap:.55rem;padding:.4rem 0;border-bottom:1px dashed var(--line)}
+.checks li:last-child{border-bottom:0}
+.dot{flex:none;width:1.25rem;height:1.25rem;border-radius:50%;display:grid;place-items:center;font-size:.75rem;font-weight:800;color:#fff;margin-top:.15rem}
+.dot.ok{background:var(--ok)}.dot.warn{background:var(--warn)}.dot.bad{background:var(--bad)}
+.textmap{white-space:pre-wrap;font-family:Georgia,serif;line-height:1.8;max-height:360px;overflow:auto;padding:.8rem;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+.textmap mark{padding:.05em .15em;border-radius:4px;color:inherit}
+mark.c{background:var(--hl-con)}mark.r{background:var(--hl-rep)}mark.informal{background:var(--hl-inf)}mark.cliche{background:var(--hl-cli)}mark.erro{background:var(--hl-err)}mark.pessoal{background:var(--hl-pes)}
+.legend{display:flex;gap:.4rem;flex-wrap:wrap;font-size:.75rem;margin:.4rem 0}
+.legend mark{padding:.1em .5em;border-radius:999px}
+.chips{display:flex;gap:.35rem;flex-wrap:wrap}
+.chip{padding:.15rem .55rem;border-radius:999px;background:var(--surface2);font-size:.8rem}
+.comp{display:grid;grid-template-columns:3rem minmax(0,1fr) 3.4rem;gap:.5rem;align-items:center;margin:.35rem 0}
+.comp b{font-size:.9rem}
+
+/* quiz */
+.opt{display:block;width:100%;text-align:left;padding:.7rem .9rem;margin:.4rem 0;border:2px solid var(--line);background:var(--surface);border-radius:10px;cursor:pointer}
+.opt:hover:not([disabled]){border-color:var(--brand)}
+.opt.right{border-color:var(--ok);background:var(--ok-soft)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-soft)}
+
+/* crud */
+.sub{display:flex;gap:.3rem;flex-wrap:wrap;margin-bottom:1rem}
+.sub button{border:1px solid var(--line);background:var(--surface);padding:.4rem .8rem;border-radius:999px;cursor:pointer;font-weight:600}
+.sub button[aria-selected="true"]{background:var(--brand-soft);border-color:var(--brand);color:var(--brand)}
+.item{display:flex;gap:.6rem;align-items:flex-start;justify-content:space-between;padding:.6rem 0;border-bottom:1px solid var(--line)}
+.item:last-child{border-bottom:0}
+.item .body{min-width:0;flex:1;overflow-wrap:anywhere}
+.item .acts{display:flex;gap:.3rem;flex:none}
+.sparkline{width:100%;height:120px}
+
+/* modal / toast */
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.5);display:grid;place-items:center;z-index:100;padding:1rem}
+.modal{background:var(--surface);border-radius:14px;padding:1.2rem;max-width:460px;width:100%;box-shadow:var(--shadow)}
+#toasts{position:fixed;right:1rem;bottom:1rem;display:flex;flex-direction:column;gap:.4rem;z-index:120}
+.toast{background:var(--ink);color:var(--bg);padding:.6rem .9rem;border-radius:10px;box-shadow:var(--shadow);max-width:340px;font-size:.9rem}
+.toast.err{background:var(--bad);color:#fff}
+.pix{display:flex;gap:.6rem;align-items:center;flex-wrap:wrap;padding:.8rem 1rem;border:2px dashed var(--brand);border-radius:12px;background:var(--brand-soft)}
+.pix code{font-size:1.15rem;font-weight:800;letter-spacing:.5px}
+.sr{position:absolute;left:-9999px}
+
+#printArea{display:none}
+@media (max-width:900px){
+  .split,.g2,.g3,.g4{grid-template-columns:minmax(0,1fr)}
+  .lessons{grid-template-columns:minmax(0,1fr)}
+  .lsidebar{position:static;flex-direction:row;overflow-x:auto;max-height:none;padding-bottom:.3rem}
+  .lsidebar button{min-width:190px}
+  .editor{min-height:300px}
+}
+@media (max-width:520px){
+  main{padding:.7rem}
+  .top-in{padding:.5rem .7rem}
+}
+@media print{
+  body{background:#fff;color:#000}
+  .top,main,footer,#toasts,.overlay{display:none!important}
+  #printArea{display:block;padding:0;color:#000;font-size:12pt}
+  #printArea h2{font-size:18pt;margin-top:1.2em;page-break-after:avoid}
+  #printArea h3{font-size:13pt;page-break-after:avoid;color:#000;border:0}
+  #printArea .lesson-pg{page-break-before:always}
+  #printArea .lesson-pg:first-child{page-break-before:auto}
+  #printArea table{font-size:10pt}
+  #printArea th{background:#eee}
+  #printArea .example,#printArea .callout{background:#f5f5f5;border-color:#999;color:#000}
+  #printArea .coverpg{text-align:center;margin-top:30vh}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+:root[data-rm="1"] *{animation:none!important;transition:none!important}
+
+/* ===== CARTILHA ===== */
+.acr{background:var(--brand);color:var(--brand-ink);padding:.05em .45em;border-radius:7px;font-weight:800;letter-spacing:.04em}
+.logo .acr{display:inline}.logo div>span:not(.acr){display:block}
+.eyebrow{text-transform:uppercase;letter-spacing:.08em;font-size:.75rem;font-weight:800;color:var(--brand);margin:0 0 .3rem}
+.h1{font-size:1.9rem;margin:.1rem 0 .5rem;line-height:1.2}
+.lead{font-size:1.1rem}
+.center{text-align:center}
+.btn.big{padding:.7rem 1.2rem;font-size:1.05rem}
+.card.inner{background:var(--surface2);box-shadow:none}
+.hero .split{align-items:center}
+.mini{display:grid;grid-template-columns:1fr auto;gap:.15rem .6rem;margin-top:.6rem;font-size:.88rem}
+.mini .bar{grid-column:1/-1;margin-bottom:.4rem}
+.pic{font-size:2rem}
+.gold{display:flex;gap:.8rem;align-items:flex-start}
+.gold .num{flex:none;width:2rem;height:2rem;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;font-weight:800}
+.steps{display:flex;flex-direction:column;gap:.8rem}
+.step{display:flex;gap:.9rem;border:1px solid var(--line);border-radius:14px;background:var(--surface);padding:1rem}
+.step.done{border-color:var(--ok);background:var(--ok-soft)}
+.step .sn{flex:none;width:2.4rem;height:2.4rem;border-radius:50%;background:var(--brand);color:var(--brand-ink);display:grid;place-items:center;font-weight:800;font-size:1.1rem}
+.step.done .sn{background:var(--ok);color:#fff}
+.step h3{margin:0 0 .3rem}.step .sb{min-width:0;flex:1}
+.checks2{padding-left:1.2rem}.checks2 li{margin:.35rem 0}
+.mapchips,.chips{display:flex;gap:.4rem;flex-wrap:wrap;margin:.6rem 0 1rem}
+.chipb{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:.4rem .85rem;cursor:pointer;font-weight:600}
+.chipb:hover{border-color:var(--brand)}.chipb.on{background:var(--brand);color:var(--brand-ink);border-color:var(--brand)}.chipb.read:not(.on){background:var(--ok-soft);border-color:var(--ok)}
+.uhead{display:flex;gap:.7rem;align-items:center}.uem{font-size:2.2rem}
+.un{font-size:.72rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);font-weight:700}
+.tourcard h3{margin-top:1.4em;color:var(--brand);border-bottom:2px solid var(--brand-soft);padding-bottom:.2rem}
+.day{margin-top:.8rem}.day.done{border-color:var(--ok)}
+.task{display:flex;gap:.6rem;align-items:flex-start;padding:.35rem 0;cursor:pointer}
+.task input{margin-top:.25rem;flex:none}
+.gloss dt{font-weight:800;margin-top:.8rem}.gloss dd{margin:.1rem 0 0}
+.bigstat{font-size:2.6rem;font-weight:800;color:var(--brand)}
+.fb{margin:1rem 0;padding:.8rem 1rem;border-radius:12px;border:1px solid var(--line)}
+.fb.ok{background:var(--ok-soft);border-color:var(--ok)}.fb.bad{background:var(--bad-soft);border-color:var(--bad)}
+.opt{display:block;width:100%;text-align:left}
+.flash{animation:fl 1.6s ease}
+@keyframes fl{0%,60%{box-shadow:0 0 0 4px var(--brand)}100%{box-shadow:none}}
+kbd{display:inline-block;min-width:1.4rem;padding:0 .3rem;border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;background:var(--surface2);font-size:.8rem;text-align:center;font-family:inherit}
+code{background:var(--surface2);padding:.05em .35em;border-radius:5px}
+.prow2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1rem;align-items:center;padding:.7rem 0;border-bottom:1px solid var(--line)}.prow2 label{margin:0}
+[data-rm="1"] *{animation:none!important;transition:none!important}
+[data-contrast="1"]{--line:#6b7770;--muted:#2f3834}
+[data-contrast="1"][data-theme="dark"]{--line:#a9b7af;--muted:#d0dad4}
+[data-contrast="1"] .card,[data-contrast="1"] .btn{border-width:2px}
+.coverpg{text-align:center;margin-top:25vh;page-break-after:always}.coverpg h1{font-size:44pt;margin:0}
+.cert{text-align:center;border:6px double #333;padding:2cm 1.5cm;margin-top:3cm}.cert h1{font-size:26pt}.cert h2{font-size:24pt;border-bottom:1px solid #333;display:inline-block;padding:0 1cm}
+@media (max-width:900px){.split,.g2,.g3,.g4{grid-template-columns:minmax(0,1fr)}.prow2{grid-template-columns:minmax(0,1fr)}.h1{font-size:1.5rem}.step{padding:.8rem}}
+@media print{
+  #printArea .pg{page-break-before:always}#printArea .pg:first-child{page-break-before:auto}
+  #printArea .tourcard{border:0;box-shadow:none;padding:0;page-break-inside:avoid;margin-bottom:1rem}
+  #printArea .tourcard h3{color:#000;border-bottom:1px solid #999}
+  #printArea .callout{background:#f3f3f3;border-color:#888;color:#000}
+  #printArea ul.tick{list-style:none;padding-left:0}
+  #printArea .step{page-break-inside:avoid}
+}
+.logo strong .acr{display:inline-block;font-size:.95em;line-height:1.25;color:var(--brand-ink)!important;background:var(--brand);padding:.04em .5em;border-radius:7px;margin-right:.15em;vertical-align:baseline}
+.logo strong .acr{font-weight:800;letter-spacing:.06em;font-size:.88em;padding:.08em .55em}
+
+
+:root{--brand:#2157c9;--brand-ink:#ffffff;--brand-soft:#e0e9fb}
+:root[data-theme="dark"]{--brand:#7ba3ff;--brand-ink:#0a1a40;--brand-soft:#1c2a52}
+@media (prefers-color-scheme:dark){:root[data-theme="auto"]{--brand:#7ba3ff;--brand-ink:#0a1a40;--brand-soft:#1c2a52}}
+
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="top-in">
+    <a class="logo" href="#/inicio" aria-label="Início da cartilha"><b>IPT</b><div><strong><span class="acr">IPT</span> — Inglês para Todos</strong><span>Cartilha do aluno · guia ilustrado de uso</span></div></a>
+    <span class="sp"></span>
+    <div class="row">
+      <button class="btn small" data-act="theme" title="Alternar tema claro/escuro/automático">🌓 Tema</button>
+      <button class="btn small" data-act="quick-save" title="Salvar agora">💾 Salvar</button>
+      <button class="btn small" data-act="quick-backup" title="Baixar backup JSON">⬇ Backup</button>
+    </div>
+  </div>
+  <nav class="tabs" id="tabs" role="tablist" aria-label="Seções da cartilha"></nav>
+</header>
+<main id="view" tabindex="-1" aria-live="polite"></main>
+<div id="printArea"></div>
+<footer>
+  <div>© Carlos Alberto Reis 2026 — IPT · Cartilha do aluno · Todos os direitos reservados.</div>
+  <div>Apoie o projeto · chave Pix: <strong id="pixKey">61999487649</strong> <button class="btn small" data-act="copy-pix">Copiar</button></div>
+  <div class="small" id="statusLine"></div>
+</footer>
+<div id="toasts" aria-live="polite"></div>
+<input type="file" id="fileImport" accept="application/json,.json" class="sr" tabindex="-1">
+<script type="application/json" id="cart-data">{"key":"ipt","brand":"IPT","name":"Inglês para Todos","file":"IPT-Ingles-para-Todos.html","hero":{"title":"Aprenda a usar o IPT em poucos minutos","lead":"Este guia explica, **passo a passo e sem termos técnicos**, como baixar, abrir e aproveitar o **IPT — Inglês para Todos**: um curso interativo de **inglês básico, do zero ao nível A2**, que funciona no navegador, **sem internet, sem cadastro e sem anúncios**.","cards":[{"i":"⬇️","t":"Baixe uma vez","d":"Um único arquivo, direto do GitHub. Não instala nada no seu aparelho."},{"i":"🗺️","t":"12 unidades, 96 lições","d":"Da apresentação pessoal ao inglês de sobrevivência, em pequenos passos."},{"i":"🔁","t":"Revisão inteligente","d":"O app lembra você de revisar cada palavra **na hora certa**, para não esquecer."}]},"course":{"title":"O que o curso IPT ensina","lead":"São **12 unidades**, cada uma com **8 lições**. As primeiras trazem mais português nas instruções; aos poucos o app usa mais inglês (você pode mudar isso em Parâmetros).","items":[{"n":"Unidade 1","t":"Hello! (Olá!)","d":"Cumprimentar e se apresentar."},{"n":"Unidade 2","t":"About me (Sobre mim)","d":"Falar de dados pessoais."},{"n":"Unidade 3","t":"Family & friends (Família e amigos)","d":"Apresentar pessoas próximas."},{"n":"Unidade 4","t":"Daily routine (Rotina diária)","d":"Falar da rotina e das horas."},{"n":"Unidade 5","t":"Food & drinks (Comidas e bebidas)","d":"Pedir comida e bebida."},{"n":"Unidade 6","t":"My home & city (Minha casa e cidade)","d":"Descrever lugares."},{"n":"Unidade 7","t":"Hobbies & abilities (Hobbies e habilidades)","d":"Falar do que gosta e do que sabe fazer."},{"n":"Unidade 8","t":"Shopping (Compras)","d":"Comprar roupas, perguntar preços."},{"n":"Unidade 9","t":"Right now (Agora mesmo)","d":"Falar do que está acontecendo."},{"n":"Unidade 10","t":"Yesterday (Ontem)","d":"Contar fatos do passado."},{"n":"Unidade 11","t":"Plans & travel (Planos e viagens)","d":"Fazer planos e viajar."},{"n":"Unidade 12","t":"Survival English (Inglês de sobrevivência)","d":"Situações do dia a dia em que você precisa se virar."}]},"golden":[{"t":"Backup toda semana","d":"É a única proteção contra perda de dados. Leva 10 segundos: aba Backup & Reset → Exportar."},{"t":"Mesmo navegador, mesmo arquivo","d":"Seus dados ficam ligados ao navegador e ao arquivo que você usa. Não alterne."},{"t":"Nunca estude em janela anônima","d":"Ao fechar a janela, o progresso desaparece."},{"t":"Pouco, todos os dias","d":"15 a 20 minutos por dia rendem mais do que 3 horas uma vez por semana."},{"t":"Leia antes de confirmar","d":"Botões de apagar sempre pedem confirmação. “Reset geral” só com o backup feito."},{"t":"Pouco, mas todo dia","d":"**10 minutos por dia** rendem mais que 2 horas uma vez por semana. O app conta seus dias seguidos, mas **permite 1 dia de descanso por semana** sem zerar a sequência."}],"install":{"intro":"O **IPT** é um app em **arquivo único**: um só arquivo `IPT-Ingles-para-Todos.html` que contém o curso inteiro. Não há nada para instalar, nenhum cadastro e nenhuma conta. Você baixa uma vez e usa quando quiser, **mesmo sem internet**. Siga os passos abaixo; marque cada um quando terminar.","steps":[{"t":"Abra a página do projeto no GitHub","d":"Use o endereço (link) do repositório que você recebeu. O **GitHub** é um site onde programadores publicam arquivos para qualquer pessoa. Para **baixar**, você **não precisa criar conta**.","tip":"Não tem o link? Peça a quem lhe indicou o curso ou procure o nome do projeto na página do autor."},{"t":"Encontre o arquivo do app","d":"Na lista de arquivos da página, procure o arquivo chamado `IPT-Ingles-para-Todos.html`. É ele, e somente ele, que você precisa para usar o curso."},{"t":"Baixe o arquivo","d":"Clique no nome do arquivo para abri-lo no GitHub. No canto superior direito do quadro do arquivo há um ícone de **seta para baixo** (*Download raw file*, “baixar arquivo bruto”). Clique nele. Outro caminho: botão verde **Code** → **Download ZIP**; depois extraia o ZIP (botão direito → *Extrair tudo*) e use o arquivo de dentro da pasta.","warn":"Não use “Salvar página como” no navegador sobre a página do GitHub: isso salva o site, não o app. E se o arquivo for salvo terminando em `.txt`, renomeie para terminar em `.html`."},{"t":"Guarde em uma pasta fácil de achar","d":"Crie uma pasta (por exemplo, *Documentos → Cursos*) e coloque o arquivo lá. Evite trocar o arquivo de lugar depois: em alguns navegadores o seu progresso fica ligado ao local do arquivo.","tip":"Se precisar mudar de pasta, faça um backup antes (passo 8) e importe-o depois."},{"t":"Abra o arquivo no navegador","d":"Dê **dois cliques** no arquivo. Ele abre no navegador (Chrome, Edge, Firefox ou Safari). Se abrir em outro programa, como o Bloco de Notas, clique com o botão direito → **Abrir com** → escolha o navegador."},{"t":"Confira se está funcionando","d":"Você deve ver o título **IPT**, as abas no topo e, no rodapé, uma linha de estado como “Armazenamento local ativo · Motor WebAssembly”. Isso significa que o app consegue **salvar seus dados** e que o motor de cálculo está ativo.","warn":"Se a linha disser “Armazenamento indisponível”, seus dados não serão guardados. Veja *Dúvidas → Resolver problemas*."},{"t":"Crie um atalho","d":"Para abrir rápido: clique com o botão direito no arquivo → *Enviar para* → *Área de trabalho (criar atalho)*, ou, com o app aberto, aperte **Ctrl + D** para guardá-lo nos favoritos do navegador."},{"t":"Faça o seu primeiro backup","d":"Na aba **Backup & Reset** do app, clique em **Exportar backup JSON**. O navegador baixa um arquivo `.json`. Guarde-o em um lugar seguro (pen drive, e-mail para você mesmo, nuvem). Ele é a sua cópia de segurança.","tip":"Repita o backup toda semana ou depois de concluir uma etapa importante."}],"devices":[{"n":"💻 Computador (Windows, Mac ou Linux)","s":["Baixe o arquivo (passos 1 a 4).","Dê dois cliques nele; abre no navegador padrão.","Se quiser outro navegador: botão direito → **Abrir com**.","Use sempre o **mesmo navegador** para não “perder” o progresso."]},{"n":"🤖 Celular ou tablet Android","s":["Abra o link do GitHub no **Chrome** e baixe o arquivo.","Abra o app **Arquivos** (ou *Downloads*) e toque no arquivo.","Escolha **Chrome** para abrir. Se aparecer como texto, use *Abrir com → Chrome*.","Se não funcionar, use o endereço publicado do projeto (GitHub Pages), se o autor tiver indicado um."]},{"n":"🍎 iPhone ou iPad","s":["O iOS limita a abertura de arquivos HTML locais. O caminho mais simples é usar o **endereço publicado** do projeto (GitHub Pages), se existir.","Abra esse endereço no **Safari** e use *Compartilhar → Adicionar à Tela de Início*.","Seus dados ficam ligados a esse endereço e a esse aparelho. O Safari pode limpar dados de sites pouco usados: faça **backup** com frequência."]},{"n":"🏫 Computador compartilhado, escola ou lan house","s":["Seus dados ficam no perfil do navegador daquele computador.","Evite a **janela anônima**: ao fechar, tudo some.","Ao terminar, exporte o backup e leve consigo (pen drive ou e-mail).","Para usar em outro computador, baixe o app de novo e **importe** o backup."]}],"storage":[{"t":"Os dados ficam no seu navegador","d":"Progresso, textos e anotações são guardados **dentro do navegador deste aparelho**. Nada é enviado pela internet.","k":""},{"t":"Cada navegador é um “cofre” separado","d":"Chrome, Firefox e Edge **não compartilham** dados. Trocar de aparelho, de perfil do navegador ou usar a janela anônima é como começar do zero.","k":"warn"},{"t":"Limpar os dados do navegador apaga tudo","d":"Se você limpar “cookies e dados de sites” (ou o antivírus fizer isso sozinho), o progresso é apagado. Só o **backup** salva você.","k":"warn"},{"t":"A solução é simples: backup","d":"Exporte o backup toda semana. Para mudar de aparelho: **exporte** no antigo e **importe** no novo (aba Backup & Reset).","k":""}],"safety":["O app é um arquivo de **texto legível** (HTML e JavaScript): qualquer pessoa pode abri-lo no Bloco de Notas e ver o que ele faz.","Baixe **somente** do repositório indicado pelo autor. Desconfie de cópias em outros sites.","O app **não pede senha, cartão, CPF nem dados pessoais** e não tem cadastro. Se algo pedir isso, não é o app.","Depois de baixado, ele funciona **sem internet** e não envia o que você faz para ninguém.","O apoio por **Pix é voluntário**: todas as funções funcionam sem pagar nada.","Mantenha o navegador atualizado (versões de 2020 em diante funcionam bem)."],"update":["Faça um **backup** da versão atual (aba Backup & Reset).","Baixe o arquivo novo seguindo os passos 1 a 3 e coloque-o na mesma pasta.","Abra o novo arquivo. Normalmente seu progresso aparece (mesmo navegador e mesmo local); se a tela estiver vazia, vá em **Backup & Reset → Importar**, escolha seu `.json` e use **substituir tudo**.","Confira o progresso e só então apague o arquivo antigo."]},"tourIntro":"O app IPT tem **13 abas**. Escolha uma abaixo para ver **para que serve, como usar e o que cada botão faz**. Ao terminar de ler cada tela, clique em **Marcar como lida**.","tour":[{"id":"hoje","icon":"🏠","name":"Hoje","titulo":"Seu ponto de partida","resumo":"A primeira tela mostra o que fazer agora e como está o seu dia.","para":"Resumir seu progresso e sugerir o próximo passo: lição recomendada, sequência de dias, XP (pontos de experiência), lições concluídas, palavras aprendidas, meta do dia, foco sugerido e conquistas.","como":["Leia a frase **Próxima lição recomendada**.","Clique **▶ Começar agora** (ou **▶ Continuar a trilha**) para ir direto à lição.","Se você já sabe um pouco de inglês, clique **Fazer teste de nível** (cerca de 5 minutos): o app indica por onde começar.","Com pouco tempo? Clique **⚡ Sessão do dia**: revisões que venceram + treino no seu ponto mais fraco.","Se aparecer **🔁 Revisar (N)**, há itens esperando revisão."],"botoes":[["▶ Começar agora / ▶ Continuar a trilha","Abre a próxima lição recomendada."],["⚡ Sessão do dia","Treino curto montado automaticamente para o dia."],["🔁 Revisar (N)","Revisão dos itens que chegaram na hora de revisar. N é a quantidade."],["Fazer teste de nível","Teste adaptativo de 20 questões; aparece só no começo, enquanto você ainda não concluiu lições."],["🔥 dias seguidos","Quantos dias seguidos você estudou."],["⭐ XP · nível","Pontos que você ganha ao acertar; sobem seu nível."],["🎯 Meta do dia","Minutos estudados hoje × sua meta, com gráfico da semana."],["🧭 Foco sugerido","Habilidade ou unidade em que você está mais fraco."],["🏅 Conquistas","As últimas medalhas que você ganhou."]],"dicas":["Entre no **Hoje** todo dia: ele já diz o que fazer.","Se aparecer o aviso **Áudio indisponível**, seu navegador não tem voz em inglês. O app troca escutar por ler e digitar."],"cuidados":["XP e nível são só motivação: não medem fluência."]},{"id":"trilha","icon":"🗺️","name":"Trilha","titulo":"Suas 12 unidades e 96 lições","resumo":"O mapa do curso. Estude na ordem recomendada ou escolha livremente.","para":"Organizar o aprendizado em unidades de 8 lições cada: Palavras 1, Palavras 2, Frases-chave, Gramática, Diálogos, Palavras 3, Palavras 4 com leitura e escrita, e o Desafio da unidade.","como":["Abra a **Trilha**: você vê as 12 unidades em cartões.","Clique em uma unidade para ver as 8 lições.","Clique na lição recomendada (ou em qualquer outra) para começar.","Responda cada exercício. Ao fim, o app mostra o resultado e as **estrelas** (⭐).","Para passar, acerte pelo menos **60%** (no Desafio da unidade, **70%**).","Use **Próxima lição →** para continuar."],"botoes":[["Cartões de unidade","Mostram o tema, o objetivo e o progresso."],["Lição","Cada lição é uma série curta de exercícios."],["Estrelas","3 estrelas com 90% ou mais, 2 com 75%, 1 com 50%."],["💡 Dica","Mostra uma ajuda durante um exercício (se habilitada em Parâmetros)."],["✕ Sair","Fecha a lição no meio (o progresso dela não é concluído)."],["↺ (refazer)","Zera o resultado de uma lição para você refazê-la."],["← Trilha","Volta para a lista de unidades."]],"dicas":["Você **não precisa seguir a ordem**, mas a ordem foi pensada para ir do simples ao difícil.","Refazer lições com poucas estrelas é um ótimo uso do seu tempo."],"cuidados":["Sair no meio de uma lição não conclui a lição."]},{"id":"praticar","icon":"🎯","name":"Praticar","titulo":"Treinos extras","resumo":"Escolha como treinar: sessão do dia, revisão, treino livre, palavras difíceis, testes e treino por habilidade.","para":"Reforçar o que você já viu, sem depender da trilha. Também reúne os dois testes do curso.","como":["Escolha um cartão e clique no botão dele.","**Sessão do dia:** o melhor uso de 10 minutos.","**Revisão espaçada:** itens que chegaram na hora de revisar. O botão fica desativado se não houver nenhum.","**Treino livre:** mistura de itens aprendidos, sem mexer no calendário de revisões.","**Palavras difíceis:** itens em que você já errou na revisão.","**Teste de nível:** 20 questões adaptativas.","**Teste final:** 40 questões cobrindo as 12 unidades; o aprovado precisa de 75%.","Mais abaixo, em **Treino por habilidade**, treine uma habilidade específica."],"botoes":[["Começar (Sessão do dia)","Inicia o treino do dia."],["Revisar agora","Inicia a revisão espaçada."],["Treinar (Treino livre)","Inicia o treino livre."],["Treinar difíceis","Treina só o que você errou antes."],["Fazer teste / Refazer teste","Teste de nível."],["Fazer teste final","Teste de 40 questões."],["Treinar (por habilidade)","Treina a habilidade escolhida. A etiqueta mostra sua pontuação (ou “sem dados”)."]],"dicas":["Cuidado com a pressa: leia cada pergunta até o fim."],"cuidados":["O teste de nível é uma **estimativa** de ponto de partida, não uma certificação."]},{"id":"cartoes","icon":"🃏","name":"Flashcards","titulo":"Cartões de memorização","resumo":"Vire o cartão, veja a resposta e avalie como foi. O app agenda a próxima revisão.","para":"Memorizar vocabulário com repetição espaçada: o que você acerta aparece mais tarde; o que você erra volta logo.","como":["Escolha um baralho (por unidade, ou um dos seus).","Clique **Iniciar**.","Pense na resposta e clique **Virar cartão** (ou aperte a barra de espaço).","Avalie: **1 Errei**, **2 Difícil**, **3 Bom** ou **4 Fácil** (também funcionam as teclas 1 a 4).","Ao terminar, clique **Outro baralho**."],"botoes":[["Iniciar","Começa o baralho."],["Virar cartão","Mostra o outro lado (espaço)."],["1 Errei · 2 Difícil · 3 Bom · 4 Fácil","Sua autoavaliação; define quando o item volta."],["🔊","Ouve a pronúncia (se houver voz em inglês)."],["✕ Sair","Interrompe o baralho."],["Outro baralho","Volta à escolha de baralhos."]],"dicas":["Seja **honesto** na avaliação: o app só funciona bem se você disser a verdade."],"cuidados":[]},{"id":"conversa","icon":"💬","name":"Conversação","titulo":"Diálogos e frases-chave","resumo":"Pratique situações reais: ouvir, ler e falar frases e diálogos.","para":"Aprender a se comunicar em blocos prontos. Há **48 diálogos** e **156 frases-chave** (chunks) em todo o curso.","como":["Escolha **Diálogos** ou **Frases-chave**.","Selecione a unidade e abra um diálogo.","Clique **▶ Ouvir tudo** para ouvir a conversa.","Escolha o **papel** que quer interpretar e responda as suas falas.","Quando o microfone estiver disponível, fale em voz alta e o app tenta reconhecer.","Sem microfone, use **✔ Falei em voz alta** ou **↻ Preciso treinar** (autoavaliação).","Em **Frases-chave**, clique **Praticar frases** para exercitar."],"botoes":[["Diálogos / Frases-chave","Dois modos da aba."],["▶ Ouvir tudo","Toca o diálogo inteiro."],["🔊","Toca uma frase."],["✔ Falei em voz alta / ↻ Preciso treinar","Autoavaliação da sua fala."],["Praticar frases","Treino das frases-chave da unidade."]],"dicas":["Fale em voz alta, mesmo que ninguém ouça: **a boca também aprende**.","Repita o diálogo várias vezes até ficar fluente."],"cuidados":["O reconhecimento de voz depende do navegador e do aparelho: às vezes erra, e não é um teste oficial de pronúncia."]},{"id":"ler","icon":"📖","name":"Ler & Ouvir","titulo":"Leituras e treino de escuta","resumo":"Textos curtos para ler e ouvir, com perguntas e ditado.","para":"Desenvolver leitura e compreensão auditiva. Há 24 leituras graduadas.","como":["Em **Ler & Ouvir**, clique **Abrir** em uma leitura.","Leia o texto; use o botão de tradução para ver o português se precisar.","Toque em uma palavra para ver o que significa (consulta).","Clique **✅ Responder perguntas** para testar a compreensão.","Clique **✍️ Ditado do texto** para ouvir e escrever o que ouviu.","Clique **← Leituras** para voltar.","Para treinar só a escuta, use **Treinar escuta**."],"botoes":[["Abrir","Abre uma leitura."],["✅ Responder perguntas","Perguntas sobre o texto."],["✍️ Ditado do texto","Você escuta e digita."],["Treinar escuta","Exercícios de escuta."],["← Leituras","Volta à lista."]],"dicas":["Primeiro leia **sem** a tradução e só depois confira."],"cuidados":["Sem voz em inglês no aparelho, as atividades de escuta viram leitura e digitação."]},{"id":"gram","icon":"🧩","name":"Gramática & Som","titulo":"Gramática, sons difíceis, pares mínimos e falsos amigos","resumo":"Quatro seções em uma tela.","para":"Entender as regras básicas e treinar sons que costumam ser difíceis para brasileiros.","como":["**Gramática:** minilições com regras e exercícios (36 temas).","**Sons difíceis:** palavras e sons que merecem treino.","**Pares mínimos:** palavras quase iguais (por exemplo, ship e sheep); use **Qual palavra você ouviu?**","**Falsos amigos:** palavras parecidas com português, mas com outro sentido; use **Quiz de falsos amigos**."],"botoes":[["Gramática","Minilições e exercícios."],["Sons difíceis","Lista de sons para treinar."],["Pares mínimos","Pares de palavras com som parecido."],["Qual palavra você ouviu?","Exercício de escuta dos pares."],["Falsos amigos","Lista de armadilhas entre português e inglês."],["Quiz de falsos amigos","Teste rápido sobre eles."]],"dicas":["Leia as regras uma vez e **pratique logo em seguida**."],"cuidados":[]},{"id":"escrever","icon":"✍️","name":"Escrever","titulo":"Escrita guiada com correção por regras","resumo":"Escreva em inglês e receba correções automáticas simples.","para":"Praticar a escrita com um tema por unidade. Há um diário para guardar seus textos.","como":["Escolha a **unidade** e leia a proposta. Para outra proposta, clique **🎲 Outra proposta**.","Escreva no campo **Seu texto** (o contador de palavras atualiza).","Clique **🔎 Verificar** para ver pontos a revisar (maiúsculas, a/an, concordância, -s, passado).","Corrija o texto.","Clique **📔 Salvar no diário**.","No **Meu diário**, edite (✏️), apague (🗑), exporte (**⬇ Exportar diário (TXT)**) ou **Apagar todo o diário**."],"botoes":[["🎲 Outra proposta","Troca o tema de escrita."],["🔎 Verificar","Analisa o texto por regras."],["🧹 Limpar","Esvazia o texto."],["📔 Salvar no diário","Guarda o texto (ou 💾 Salvar edição ao editar)."],["Cancelar edição","Sai da edição de um texto salvo."],["✏️ / 🗑","Editar ou apagar um texto do diário."],["⬇ Exportar diário (TXT)","Baixa o diário em arquivo."],["Apagar todo o diário","Remove todos os textos (pede confirmação)."]],"dicas":["Escreva 3 a 5 frases por dia: **pouco e sempre**."],"cuidados":["A correção é por **regras simples**: o app não entende o sentido do que você escreve e não substitui um professor."]},{"id":"prog","icon":"📈","name":"Progresso","titulo":"Acompanhe sua evolução","resumo":"Gráficos, habilidades, erros comuns, previsão e conquistas.","para":"Mostrar como você está indo e o que merece atenção.","como":["Veja **Habilidades** (suas pontuações por habilidade).","Veja **Minutos por dia (14 dias)** para checar sua constância.","Em **Previsão e foco**, leia a estimativa do app (é só uma estimativa).","Em **Erros mais comuns**, descubra o que você mais erra.","Em **🏅 Conquistas**, veja as medalhas (17 no total).","Use **⬇ Exportar CSV** e **Histórico de sessões** se quiser guardar os números em planilha."],"botoes":[["Habilidades","Pontuação por habilidade (escuta, leitura, etc.)."],["Minutos por dia (14 dias)","Gráfico de constância."],["Previsão e foco","Estimativa baseada nos seus dados."],["Erros mais comuns","Ranking dos tópicos em que você mais errou."],["🏅 Conquistas","Medalhas por marcos."],["⬇ Exportar CSV","Baixa dados em planilha."],["Limpar histórico","Apaga o histórico de sessões (pede confirmação)."]],"dicas":["Olhe esta aba **uma vez por semana**."],"cuidados":["“Previsão” e “nível A2” são estimativas: não são certificação."]},{"id":"bib","icon":"📚","name":"Biblioteca","titulo":"Seu dicionário, seus itens e seus baralhos","resumo":"Consulte, crie e edite palavras, baralhos e pacotes.","para":"Personalizar o app e consultar todas as palavras do curso (cerca de 764). É aqui que você cria seus próprios itens e baralhos e instala **pacotes** de novas unidades (futuras versões).","como":["**Dicionário:** busque palavras; ✔ marca como sabida e ↻ manda estudar; **Mostrar mais** amplia a lista; **🧹 Limpar filtros** zera a busca.","**Meus itens:** preencha inglês, português, exemplo, observação e baralho e salve. Edite (✏️) ou apague (🗑). Use **📥 Adicionar vários** colando linhas, ou **📂 Arquivo CSV/TXT**.","**Baralhos:** crie baralhos pessoais; **🃏 Estudar** abre um baralho.","**Pacotes:** instale conteúdo novo por arquivo JSON, colado ou por **📂 Importar arquivo JSON**; **⬇ Baixar modelo de pacote** mostra o formato; **🗑 Remover** tira um pacote."],"botoes":[["Dicionário","Todas as palavras do curso, com busca."],["✔ / ↻","Marca como sabida / manda para estudo."],["⬇ CSV","Exporta a lista."],["Meus itens","Itens criados por você."],["🧹 Limpar campos","Esvazia o formulário."],["Cancelar","Sai da edição."],["📥 Adicionar vários / Importar linhas","Cadastra vários itens de uma vez."],["Excluir todos","Apaga todos os seus itens (pede confirmação)."],["Baralhos","Grupos de itens seus."],["🃏 Estudar","Estuda o baralho."],["Pacotes","Conteúdo extra em JSON (a partir da unidade 13)."]],"dicas":["Cadastre as palavras que **você** encontra no dia a dia: o baralho vira só seu."],"cuidados":["Instale pacotes apenas de fontes em que você confia."]},{"id":"params","icon":"⚙️","name":"Parâmetros","titulo":"Ajuste o app ao seu jeito","resumo":"Tema, tamanho do texto, idioma das instruções, voz, microfone, meta diária e mais.","para":"Personalizar a experiência. Todas as opções salvam sozinhas.","como":["**Tema:** automático, claro ou escuro.","**Tamanho do texto:** controle deslizante.","**Imersão no inglês:** *Progressiva* (mais inglês a cada unidade), *em português* ou *em inglês*.","**Variante do inglês:** *Americano* (principal) ou *Britânico*.","**Voz:** escolha uma voz em inglês disponível e clique **🔊 Testar**.","**Velocidade da voz** e **Reprodução automática**.","**Reconhecimento de voz (microfone):** *Automático* ou *Desligado*.","**Meta diária (minutos)**.","**Dicas e pronúncia**, **Sons** e **Acessibilidade** (reduzir animações, foco).","**Pontos de restauração:** automáticos, a cada N alterações.","**↺ Restaurar parâmetros padrão** volta tudo ao original."],"botoes":[["Tema","Automático, claro ou escuro."],["Imersão no inglês","Quanto das instruções fica em inglês."],["Variante do inglês","Escolhe o sotaque da voz e a grafia marcada (americano ou britânico)."],["Voz / 🔊 Testar","Escolhe e testa a voz."],["Reconhecimento de voz","Liga ou desliga o uso do microfone."],["Meta diária (minutos)","Sua meta, usada no Hoje."],["↺ Restaurar parâmetros padrão","Volta ao padrão."]],"dicas":["Se a voz estiver estranha, teste outra voz em inglês do seu aparelho.","Comece com meta de **10 minutos**."],"cuidados":[]},{"id":"dados","icon":"💾","name":"Backup & Reset","titulo":"Proteja o que você fez","resumo":"Cópias de segurança, restauração e limpeza.","para":"A aba que **salva você de perder tudo**: exporta e importa backups, cria pontos de restauração e permite apagar dados.","como":["**💾 Salvar agora:** força o salvamento (o app já salva sozinho).","**Baixar backup completo:** gera um arquivo com tudo. Guarde-o fora do navegador.","**Importar e substituir** troca tudo pelo que está no arquivo; **Importar e mesclar** acrescenta o que falta.","**＋ Criar ponto agora**, **Restaurar** e **🗑** gerenciam pontos de restauração.","**🧹 Reset parcial:** marque o que quer apagar e clique **Apagar selecionados**.","**⚠️ Reset geral:** apaga tudo; exige digitar **RESETAR**.","**🔬 Autoteste do motor:** confere se o cálculo de revisões está correto."],"botoes":[["💾 Salvar agora","Salva imediatamente."],["Baixar backup completo","Gera o arquivo de backup."],["Importar e substituir / mesclar","Lê um backup."],["＋ Criar ponto agora / Restaurar / 🗑","Pontos de restauração (cópias internas)."],["Apagar selecionados","Reset parcial."],["Reset geral","Apaga tudo (digite RESETAR)."],["Executar autoteste","Verifica o motor de cálculo."]],"dicas":["Rotina simples: **baixe um backup toda semana**."],"cuidados":["Ponto de restauração **não** é backup: fica no navegador e some se os dados forem limpos."]},{"id":"sobre","icon":"❤️","name":"Sobre & Apoio","titulo":"Sobre o app e como apoiar","resumo":"Como estudar, transparência e limites, e a chave Pix de apoio.","para":"Conhecer o app, seus limites e, se quiser, apoiar o projeto de forma voluntária.","como":["Leia **Como estudar** e **Transparência e limites**.","Para apoiar, clique **📋 Copiar chave** e cole no aplicativo do seu banco."],"botoes":[["📋 Copiar chave","Copia a chave Pix de apoio: 61999487649."],["Transparência e limites","O que o app faz e o que não faz."]],"dicas":["Apoiar é voluntário; divulgar o projeto para quem precisa também ajuda."],"cuidados":[]}],"method":{"lead":"Aprender idioma é um **hábito**, não uma maratona. Use esta rotina e o plano de 14 dias abaixo.","cards":[{"i":"⏱️","t":"10 a 20 minutos por dia","d":"Comece com a **Sessão do dia** e, se sobrar tempo, uma lição nova."},{"i":"🔊","t":"Ouça, fale, escreva","d":"Não estude só lendo. Use as 4 habilidades: ouvir, falar, ler e escrever."},{"i":"🔁","t":"Revise sempre","d":"O que você revisa na hora certa, você não esquece. Responda as revisões **todo dia**."}]},"plan":{"title":"Plano de 14 dias para começar","lead":"Marque as tarefas conforme faz. Você pode **acrescentar tarefas suas** no final da lista. Depois dos 14 dias, siga o ritmo: **1 lição + 1 sessão do dia**.","days":[{"title":"Instalar e conhecer","goal":"Deixar tudo funcionando.","tasks":[{"id":"ipt.d1.1","t":"Baixar e abrir o app (aba *Baixar e abrir* desta cartilha)"},{"id":"ipt.d1.2","t":"Abrir **Parâmetros**, testar a voz e escolher a meta diária"},{"id":"ipt.d1.3","t":"Se já sabe algo de inglês, fazer o **Teste de nível**"},{"id":"ipt.d1.4","t":"Fazer a **primeira lição** da Unidade 1"}]},{"title":"Cumprimentos","goal":"Aprender a dizer olá.","tasks":[{"id":"ipt.d2.1","t":"Concluir as lições 2 e 3 da **Unidade 1**"},{"id":"ipt.d2.2","t":"Repetir em voz alta as frases-chave"},{"id":"ipt.d2.3","t":"Fazer a **Sessão do dia**"}]},{"title":"Gramática básica","goal":"Aprender o verbo to be.","tasks":[{"id":"ipt.d3.1","t":"Fazer a **lição de Gramática** da unidade"},{"id":"ipt.d3.2","t":"Praticar em **Gramática & Som**"},{"id":"ipt.d3.3","t":"Fazer a **Sessão do dia**"}]},{"title":"Primeiro diálogo","goal":"Ouvir e falar.","tasks":[{"id":"ipt.d4.1","t":"Abrir **Conversação → Diálogos**"},{"id":"ipt.d4.2","t":"Clicar **▶ Ouvir tudo** e repetir os dois papéis"},{"id":"ipt.d4.3","t":"Fazer a **Sessão do dia**"}]},{"title":"Fechar a Unidade 1","goal":"Passar no Desafio.","tasks":[{"id":"ipt.d5.1","t":"Concluir as lições restantes da **Unidade 1**"},{"id":"ipt.d5.2","t":"Fazer o **Desafio da unidade** (precisa de 70%)"},{"id":"ipt.d5.3","t":"Ver as estrelas conquistadas"}]},{"title":"Revisão","goal":"Fixar o vocabulário.","tasks":[{"id":"ipt.d6.1","t":"Fazer a **Revisão espaçada**"},{"id":"ipt.d6.2","t":"Estudar um baralho em **Flashcards**"}]},{"title":"Balanço da semana","goal":"Ver o progresso.","tasks":[{"id":"ipt.d7.1","t":"Abrir **Progresso** e ver os minutos por dia"},{"id":"ipt.d7.2","t":"Criar um **ponto de restauração**"},{"id":"ipt.d7.3","t":"Baixar o **backup completo**"}]},{"title":"Unidade 2","goal":"Falar sobre você.","tasks":[{"id":"ipt.d8.1","t":"Fazer as 3 primeiras lições da **Unidade 2**"},{"id":"ipt.d8.2","t":"Fazer a **Sessão do dia**"}]},{"title":"Leitura","goal":"Ler um texto curto.","tasks":[{"id":"ipt.d9.1","t":"Abrir **Ler & Ouvir** e uma leitura da Unidade 2"},{"id":"ipt.d9.2","t":"Clicar **✅ Responder perguntas**"},{"id":"ipt.d9.3","t":"Tentar o **✍️ Ditado do texto**"}]},{"title":"Escrita","goal":"Escrever suas primeiras frases.","tasks":[{"id":"ipt.d10.1","t":"Abrir **Escrever** e escolher a Unidade 2"},{"id":"ipt.d10.2","t":"Escrever 3 frases e clicar **🔎 Verificar**"},{"id":"ipt.d10.3","t":"Clicar **📔 Salvar no diário**"}]},{"title":"Seu vocabulário","goal":"Personalizar o app.","tasks":[{"id":"ipt.d11.1","t":"Em **Biblioteca → Meus itens**, cadastrar **5 palavras suas**"},{"id":"ipt.d11.2","t":"Estudar o baralho com **🃏 Estudar**"}]},{"title":"Sons do inglês","goal":"Treinar a pronúncia.","tasks":[{"id":"ipt.d12.1","t":"Abrir **Gramática & Som → Sons difíceis**"},{"id":"ipt.d12.2","t":"Fazer **Pares mínimos → Qual palavra você ouviu?**"}]},{"title":"Unidade 2 completa","goal":"Concluir a segunda unidade.","tasks":[{"id":"ipt.d13.1","t":"Concluir as lições restantes da **Unidade 2**"},{"id":"ipt.d13.2","t":"Fazer o **Desafio da unidade**"}]},{"title":"Balanço e próximos passos","goal":"Consolidar o hábito.","tasks":[{"id":"ipt.d14.1","t":"Ver **Erros mais comuns** em Progresso e treinar o ponto fraco"},{"id":"ipt.d14.2","t":"Baixar o **backup**"},{"id":"ipt.d14.3","t":"Definir uma meta em **Meu caderno** (por exemplo, 1 lição por dia)"}]}]},"faq":[{"q":"Preciso de internet para usar?","a":"Só para **baixar** o arquivo. Depois de baixado, funciona **sem internet**."},{"q":"É realmente gratuito? Tem cadastro ou anúncios?","a":"É gratuito, não tem cadastro, conta, senha nem anúncios. O apoio por Pix é **voluntário**."},{"q":"Meus dados são enviados para algum lugar?","a":"Não. Tudo fica **guardado no seu navegador**, neste aparelho. Por isso o backup é importante."},{"q":"Posso usar em mais de um aparelho?","a":"Sim, mas cada aparelho tem seus dados. Para levar o progresso: **exporte** o backup no primeiro e **importe** no segundo."},{"q":"Como passo meu progresso para outro computador?","a":"No computador antigo: Backup & Reset → **Exportar backup**. Leve o `.json` (pen drive ou e-mail). No novo: baixe o app, abra e use **Importar → substituir tudo**."},{"q":"Qual navegador devo usar?","a":"Chrome, Edge, Firefox ou Safari atualizados. O importante é usar **sempre o mesmo**."},{"q":"Posso compartilhar o app com amigos?","a":"Sim: compartilhe o **link do repositório no GitHub**, para que cada pessoa baixe a versão original e atualizada."},{"q":"Quanto espaço ocupa?","a":"O arquivo do app tem poucas centenas de kilobytes. Seus dados também são pequenos; a aba Backup & Reset mostra a ocupação."},{"q":"Posso estudar no celular?","a":"Sim, o layout se adapta à tela. No iPhone, veja a orientação de instalação (limitação do iOS para arquivos locais)."},{"q":"Qual a diferença entre ponto de restauração e backup?","a":"O **ponto de restauração** fica dentro do navegador (rápido, mas some se os dados forem limpos). O **backup** é um arquivo seu, que você guarda fora do navegador. Use os dois."},{"q":"O que significa “mesclar”?","a":"Junta o backup com o que já existe, sem apagar nada. “Substituir” troca tudo pelo conteúdo do backup."},{"q":"Como apoiar o projeto?","a":"Pela chave Pix **61999487649**, de forma voluntária (aba Sobre & Apoio tem o botão de copiar). Divulgar o link para quem precisa também ajuda muito."},{"q":"Preciso de internet para estudar?","a":"Não. Depois de baixado, o IPT funciona **offline**. A internet só é necessária para baixar o arquivo e, se quiser, atualizar para uma nova versão."},{"q":"Em que nível o curso me deixa?","a":"O curso vai do zero até o nível **A2** (inglês básico, para rotina, viagem e trabalho simples). O app mostra uma **estimativa** de nível, que **não é certificação**."},{"q":"Não ouço nenhum som. O que faço?","a":"Abra **Parâmetros → Voz** e clique **🔊 Testar**. Se não houver voz em inglês no aparelho, o app troca as atividades de escuta por leitura e digitação e avisa na tela. Veja também a aba **Problemas comuns**."},{"q":"O microfone não funciona. É defeito?","a":"O reconhecimento de voz depende do navegador e do aparelho (e pode exigir permissão). Sem ele, use **✔ Falei em voz alta** ou **↻ Preciso treinar** para se autoavaliar."},{"q":"O que é “imersão progressiva”?","a":"É o modo padrão: nas primeiras unidades as instruções ficam em português e, a cada unidade, aparece mais inglês. Você pode escolher *só português* ou *só inglês* em **Parâmetros**."},{"q":"Qual é a diferença entre inglês americano e britânico?","a":"São duas variantes do mesmo idioma, com sotaque e algumas palavras diferentes. O app usa o **americano como principal** e marca o britânico. Escolha em **Parâmetros**. Para quem está começando, a diferença é pequena."},{"q":"Por que o app me manda revisar palavras que eu já estudei?","a":"É a **revisão espaçada**: o app agenda cada palavra para o momento em que você está prestes a esquecer. Revisar na hora certa fixa na memória de longo prazo."},{"q":"O que é XP?","a":"XP são pontos de experiência: você ganha **10 por acerto**. Eles sobem seu nível, apenas como motivação."},{"q":"Perdi um dia. Perdi a sequência?","a":"O app permite **1 dia de descanso por semana** sem zerar a sequência. Faltou mais que isso, a sequência reinicia, mas o seu progresso nas lições continua."},{"q":"Posso estudar fora da ordem?","a":"Pode. A trilha indica a lição recomendada, mas você pode abrir qualquer lição."},{"q":"Posso criar minhas palavras?","a":"Sim: **Biblioteca → Meus itens**. Cadastre inglês, português, exemplo e baralho. Dá para colar várias linhas de uma vez."},{"q":"O que são “pacotes de conteúdo”?","a":"São arquivos JSON que acrescentam **novas unidades** ao curso (a partir da unidade 13). Servem para versões futuras. Instale apenas pacotes de fontes em que você confia."},{"q":"A correção da escrita é confiável?","a":"Ela segue **regras simples** (maiúsculas, a/an, concordância, -s, passado). Ajuda muito, mas **não entende o sentido** do texto. Para avaliar de verdade, peça a um professor."},{"q":"O app é um curso oficial ou dá certificado?","a":"Não. É um **material de estudo gratuito**. O certificado desta cartilha é de **autodeclaração**, sem validade oficial."}],"glossary":[{"t":"Arquivo único","d":"Um só arquivo (`IPT-Ingles-para-Todos.html`) que contém tudo: telas, textos do curso, cálculos e estilo visual. Não precisa instalar."},{"t":"Navegador","d":"Programa para abrir sites e também arquivos .html: Chrome, Edge, Firefox, Safari."},{"t":"HTML","d":"Formato do arquivo do app. O final do nome do arquivo deve ser `.html`."},{"t":"Offline","d":"Sem internet. Depois de baixado, o app funciona offline."},{"t":"GitHub","d":"Site onde projetos de programação são publicados e compartilhados. É de onde você baixa o app."},{"t":"Repositório","d":"A “pasta” do projeto no GitHub, com seus arquivos."},{"t":"Download (baixar)","d":"Copiar um arquivo da internet para o seu aparelho."},{"t":"Extensão do arquivo","d":"As letras depois do último ponto no nome do arquivo (`.html`, `.json`, `.txt`, `.pdf`). Dizem qual é o tipo do arquivo."},{"t":"Armazenamento local","d":"Espaço dentro do navegador onde o app guarda seus dados, só neste aparelho."},{"t":"Backup","d":"Cópia de segurança dos seus dados, salva em arquivo. Permite recuperar tudo se algo der errado."},{"t":"JSON","d":"Formato de arquivo de texto usado nos backups do app (`.json`). Você não precisa entendê-lo: só guardá-lo."},{"t":"Exportar / Importar","d":"**Exportar** gera um arquivo com seus dados. **Importar** lê esse arquivo de volta."},{"t":"Substituir × Mesclar","d":"**Substituir** apaga o que existe e coloca o conteúdo do backup. **Mesclar** junta os dois, mantendo o que já existe e acrescentando o que faltava."},{"t":"Ponto de restauração","d":"Cópia interna e rápida do estado do app, criada automaticamente ou por você. Serve para “voltar no tempo”. Fica no navegador, então **não substitui** o backup em arquivo."},{"t":"Reset parcial / Reset geral","d":"Reset parcial apaga só partes que você marcar. Reset geral apaga tudo e pede que você digite **RESETAR** para evitar acidentes."},{"t":"Checksum","d":"Número calculado a partir do conteúdo do backup. Serve para o app avisar se o arquivo foi alterado ou corrompido."},{"t":"WebAssembly","d":"Tecnologia dos navegadores que executa cálculos rápidos. O app a usa para tarefas internas; se faltar, ele usa uma versão em JavaScript, mais lenta, mas equivalente."},{"t":"Tema claro / escuro","d":"Cores da tela. “Automático” segue a configuração do seu aparelho."},{"t":"Modo anônimo","d":"Janela do navegador que esquece tudo ao fechar. **Não use** para estudar: você perderia seu progresso."},{"t":"PDF","d":"Formato de documento para leitura e impressão. No app, “Imprimir” permite escolher “Salvar como PDF”."},{"t":"Atalho","d":"Ícone que abre um arquivo ou site rapidamente. Ou combinação de teclas, como Ctrl + S."},{"t":"Pix","d":"Meio de pagamento instantâneo brasileiro. A chave de apoio ao projeto é voluntária."},{"t":"Zoom","d":"Aumentar ou diminuir tudo na tela. No computador: Ctrl + e Ctrl − (Cmd no Mac). No celular, gesto de pinça."},{"t":"A2 (CEFR)","d":"Nível básico do Quadro Europeu de Referência: dá conta de situações simples do dia a dia."},{"t":"Vocabulário","d":"O conjunto de palavras que você conhece."},{"t":"Chunk / frase-chave","d":"Bloco de palavras que se aprende junto (por exemplo, “How are you?”). Ajuda a falar sem montar tudo palavra por palavra."},{"t":"Flashcard","d":"Cartão com um lado para a pergunta e outro para a resposta."},{"t":"Repetição espaçada (SRS)","d":"Método de revisão em intervalos crescentes, que reforça a memória no momento certo."},{"t":"XP","d":"Pontos de experiência, ganhos por acerto; sobem seu nível como motivação."},{"t":"Streak (sequência)","d":"Número de dias seguidos de estudo."},{"t":"Teste de nível","d":"Teste de 20 questões que estima seu ponto de partida."},{"t":"Diálogo","d":"Conversa curta entre duas pessoas, para ouvir, ler e representar."},{"t":"Ditado","d":"Exercício em que você ouve e escreve o que escutou."},{"t":"Par mínimo","d":"Duas palavras que se diferenciam por um só som (ship e sheep)."},{"t":"Falso amigo","d":"Palavra parecida com o português, mas de significado diferente (por exemplo, “pretend”)."},{"t":"Shadowing","d":"Repetir em voz alta logo depois de ouvir, imitando ritmo e entonação."},{"t":"Imersão","d":"Quanto das instruções do app aparecem em inglês."},{"t":"TTS (voz sintética)","d":"Voz do aparelho que lê textos em voz alta. A qualidade varia de aparelho para aparelho."},{"t":"Reconhecimento de voz","d":"Recurso do navegador que “ouve” sua fala e a transforma em texto. Pode não existir no seu aparelho."},{"t":"Pacote de conteúdo","d":"Arquivo JSON que acrescenta novas unidades ao app."},{"t":"Variante (US/UK)","d":"Inglês americano ou britânico, com sotaques e algumas palavras diferentes."}],"trouble":[{"s":"O arquivo abriu como texto ou código, cheio de símbolos","steps":["O arquivo provavelmente está com final `.txt`. Renomeie para terminar em `.html` (ex.: `IPT-Ingles-para-Todos.html`).","Se o Windows esconder as extensões: aba *Exibir* do Explorador → marque **Extensões de nomes de arquivos**.","Dê dois cliques de novo, ou botão direito → **Abrir com** → seu navegador."]},{"s":"A tela abriu em branco ou só com o título","steps":["Atualize a página (tecla **F5**).","Confirme que o JavaScript está ativado no navegador (vem ativado por padrão).","Tente outro navegador atual (Chrome, Edge ou Firefox).","Baixe o arquivo de novo: o download pode ter sido interrompido e ficado incompleto."]},{"s":"Perdi meu progresso ou meus textos","steps":["Você abriu no **mesmo navegador** e no **mesmo perfil** de antes? Cada navegador guarda seus próprios dados.","Não estava em **janela anônima**? Nela os dados somem ao fechar.","O arquivo mudou de pasta ou de nome? Volte ao local original, se puder.","Tente a aba **Backup & Reset → Pontos de restauração**: pode haver uma cópia automática.","Se tiver um arquivo de backup `.json`, use **Importar → substituir tudo**."]},{"s":"Aparece o aviso “Armazenamento indisponível”","steps":["Isso acontece em janela anônima ou quando o navegador bloqueia dados de sites.","Abra em janela normal e permita que o navegador guarde dados de sites para este arquivo.","Enquanto o aviso existir, seus dados só ficam na memória: **exporte backup** com frequência."]},{"s":"O texto está pequeno ou grande demais","steps":["Abra **Parâmetros** e ajuste o tamanho do texto.","Ou use o zoom do navegador: **Ctrl +** e **Ctrl −** (no celular, gesto de pinça)."]},{"s":"Importei um backup e nada mudou, ou apareceu “arquivo inválido”","steps":["Use o arquivo `.json` gerado pelo **mesmo app** (backup de outro app não serve).","Escolha **substituir tudo** se quiser exatamente o conteúdo do backup; “mesclar” só acrescenta o que faltava.","Se o app avisar que a verificação de integridade não confere, o arquivo foi alterado ou corrompido: use outro backup.","Depois de importar, recarregue a página (F5) e confira."]},{"s":"Não consigo imprimir ou salvar em PDF","steps":["Clique no botão de imprimir do app e, na janela do navegador, escolha o destino **Salvar como PDF**.","Se nada abrir, verifique se o navegador não bloqueou a janela de impressão e tente de novo.","Em celulares, use o menu do navegador → Compartilhar/Imprimir → Salvar como PDF."]},{"s":"O arquivo não abre no celular","steps":["No Android, abra pelo **Chrome**: Arquivos → toque no arquivo → *Abrir com* → Chrome.","No iPhone/iPad, arquivos locais são limitados: use o endereço publicado (GitHub Pages), se existir.","Se nada funcionar, use um computador para estudar e leve o backup com você."]},{"s":"Baixei duas versões e estou confuso","steps":["Cada arquivo guarda seus dados no navegador de forma ligada ao arquivo. Abra a versão que você sempre usou e faça **backup**.","Abra a versão nova e importe o backup (**substituir tudo**).","Quando tudo estiver correto, apague a versão antiga."]},{"s":"Quero recomeçar do zero","steps":["Faça um backup antes, se quiser guardar o que existe.","Vá em **Backup & Reset → Reset geral**, digite **RESETAR** e confirme.","Prefere apagar só uma parte? Use o **Reset parcial** e marque apenas o que quer limpar."]},{"s":"Não ouço a voz em inglês","steps":["Aumente o volume e confira se o aparelho não está no silencioso.","Abra **Parâmetros → Voz** e clique **🔊 Testar**.","Escolha outra voz em inglês na lista, se houver.","Se não houver nenhuma voz em inglês, o app troca escuta por leitura e digitação. Você pode instalar uma voz nas configurações de acessibilidade do aparelho."]},{"s":"O microfone não reconhece o que eu falo","steps":["Permita o uso do microfone quando o navegador pedir.","Fale perto do aparelho e num lugar silencioso.","Em **Parâmetros**, confira se o reconhecimento de voz está em **Automático**.","Se continuar sem funcionar, use **✔ Falei em voz alta** / **↻ Preciso treinar**."]},{"s":"O app está todo em português (ou todo em inglês)","steps":["Abra **Parâmetros → Imersão no inglês**.","Escolha *Progressiva*, *em português* ou *em inglês*."]},{"s":"Não consigo passar de uma lição","steps":["Você precisa de **60%** de acertos (70% no Desafio da unidade).","Refaça a lição com calma e use **💡 Dica**.","Revise as palavras em **Praticar → Treino livre** e tente de novo."]},{"s":"Importei um pacote e nada apareceu","steps":["Os pacotes novos entram a partir da **unidade 13**, na Trilha.","Confira o formato com **⬇ Baixar modelo de pacote** em Biblioteca → Pacotes.","Se o app avisar erro no arquivo, corrija o JSON e tente de novo."]}],"quiz":[{"q":"Onde o IPT guarda o seu progresso?","o":["No navegador do próprio aparelho","Em um servidor na internet","No GitHub","Em uma conta com senha"],"why":"Tudo fica no armazenamento local do navegador; nada é enviado pela internet."},{"q":"Qual é a melhor proteção contra perder seus dados?","o":["Baixar um backup completo com frequência","Usar só o modo escuro","Nunca fechar o navegador","Estudar mais depressa"],"why":"O backup em arquivo sobrevive à limpeza do navegador."},{"q":"O que você precisa digitar para confirmar o Reset geral?","o":["RESETAR","APAGAR","SIM","OK"],"why":"A palavra RESETAR evita apagar tudo por engano."},{"q":"Quantas unidades e lições tem o curso?","o":["12 unidades e 96 lições","10 unidades e 100 lições","8 unidades e 64 lições","24 unidades e 48 lições"],"why":"São 12 unidades de 8 lições cada."},{"q":"Qual porcentagem é preciso acertar para passar numa lição comum?","o":["60%","30%","90%","100%"],"why":"O Desafio da unidade exige 70%."},{"q":"Para que serve a revisão espaçada?","o":["Rever cada palavra no momento certo, antes de esquecer","Mostrar só palavras novas","Contar quantos dias você faltou","Trocar a voz"],"why":"O app agenda as revisões em intervalos crescentes."},{"q":"Seu aparelho não tem voz em inglês. O que acontece?","o":["O app troca escuta por leitura e digitação e avisa na tela","O app trava","O curso fica bloqueado","O app apaga o progresso"],"why":"O app tem alternativas quando a voz não está disponível."},{"q":"O microfone não funciona. Como se avaliar mesmo assim?","o":["Com “✔ Falei em voz alta” ou “↻ Preciso treinar”","Não dá para praticar fala","Reiniciando o curso","Mudando o tema para escuro"],"why":"A autoavaliação é a alternativa quando não há reconhecimento de voz."},{"q":"O que é XP?","o":["Pontos de experiência que sobem seu nível, como motivação","Uma nota oficial de inglês","A velocidade da voz","Um tipo de backup"],"why":"XP não mede fluência."},{"q":"Onde você cria suas próprias palavras?","o":["Biblioteca → Meus itens","Parâmetros","Progresso","Sobre & Apoio"],"why":"Lá você cadastra inglês, português, exemplo e baralho."},{"q":"O teste de nível do IPT é uma certificação?","o":["Não: é uma estimativa do ponto de partida","Sim, vale para empregos","Sim, vale para faculdades","Só se for feito de manhã"],"why":"O app não emite certificação oficial."},{"q":"O que significa “imersão progressiva”?","o":["Cada vez mais instruções em inglês, a cada unidade","Estudar mergulhado em água","Só inglês desde o começo","Só português sempre"],"why":"É o modo padrão do app, ajustável em Parâmetros."},{"q":"Depois de baixado, o IPT precisa de internet?","o":["Não, funciona offline","Sempre","Só para as lições pares","Só para ouvir áudio"],"why":"É um arquivo único que funciona sem conexão."},{"q":"Qual a diferença entre ponto de restauração e backup?","o":["O ponto fica no navegador; o backup é um arquivo seu","São a mesma coisa","O ponto fica no GitHub","O backup vale 1 dia"],"why":"Pontos de restauração somem se os dados do navegador forem limpos."},{"q":"A correção da aba Escrever...","o":["segue regras simples e não entende o sentido do texto","entende tudo como um professor","só funciona em português","dá nota oficial"],"why":"É uma ajuda automática por regras."}],"about":"Esta cartilha acompanha o app **IPT — Inglês para Todos**, um curso interativo de inglês básico (do zero ao A2), gratuito e publicado no GitHub para qualquer pessoa. Foi feita para quem **nunca usou um sistema interativo**: explica o que cada tela faz, como proteger seus dados e como montar uma rotina de estudo. A cartilha e o app são independentes: cada um guarda os próprios dados."}</script>
+<script>
+(function(){
+'use strict';
+/* ===================================================================
+   Cartilha interativa · © Carlos Alberto Reis 2026
+   Arquivo único: HTML + CSS + JS + JSON + WebAssembly
+   =================================================================== */
+const WASM_B64 = 'AGFzbQEAAAABGANgBX9/f39/AX9gBH9/f38Bf2ACf38BfwMFBAABAgIFAwEAAgcuBQZtZW1vcnkCAANsZXYAAAxzcnNfaW50ZXJ2YWwAAQZzcnNfZWYAAgNmbnYAAwrxAwToAQEHf0EAIQYCQANAIAYgA0sNASAEIAZBAnRqIAY2AgAgBkEBaiEGDAALC0EBIQUCQANAIAUgAUsNASAEKAIAIQcgBCAFNgIAQQEhBgJAA0AgBiADSw0BIAQgBkECdGooAgAhCCAAIAVBAWtqLQAAIAIgBkEBa2otAABHIQogCEEBaiELIAQgBkEBa0ECdGooAgBBAWohCSAJIAtJBEAgCSELCyAHIApqIQkgCSALSQRAIAkhCwsgBCAGQQJ0aiALNgIAIAghByAGQQFqIQYMAAsLIAVBAWohBQwACwsgBCADQQJ0aigCAAuKAQEBfyADQQNJBEBBAA8LIAFBAU0EQEEBDwsgAUECRgRAIANBA0YEQEEDDwsgA0EFRgRAQQgPC0EGDwsgA0EDRgRAIABBDGxBCm4hBAUgACACbEHoB24hBAsgA0EFRgRAIARBDWxBCm4hBAsgBCAATQRAIABBAWohBAsgBEHtAksEQEHtAiEECyAEC0EBAn8gAUEDSQRAIABByAFrIQMFQQUgAWshAiAAQeQAaiACQdAAIAJBFGxqbGshAwsgA0GUCkgEQEGUCiEDCyADCzcBAn9BxbvyiHghAgJAA0AgAyABTw0BIAIgACADai0AAHNBk4OACGwhAiADQQFqIQMMAAsLIAIL';
+const D = JSON.parse(document.getElementById('cart-data').textContent);
+const KEY = 'cart.' + D.key + '.v1.state', SNAPKEY = 'cart.' + D.key + '.v1.snaps';
+const PIX = '61999487649', VERSION = '1.0.0';
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const md = s => esc(s).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/`(.+?)`/g, '<code>$1</code>').replace(/\*(.+?)\*/g, '<em>$1</em>');
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+const clone = o => JSON.parse(JSON.stringify(o));
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+const num = (v, d) => { const n = Number(v); return Number.isFinite(n) ? n : d; };
+const fmtDate = ts => { try { return new Date(ts).toLocaleString('pt-BR'); } catch (e) { return ''; } };
+const fmtDay = ts => { try { return new Date(ts).toLocaleDateString('pt-BR', { day: '2-digit', month: 'long', year: 'numeric' }); } catch (e) { return ''; } };
+const fmtBytes = n => n < 1024 ? n + ' B' : n < 1048576 ? (n / 1024).toFixed(1) + ' KB' : (n / 1048576).toFixed(2) + ' MB';
+const debounce = (fn, ms) => { let t; return (...a) => { clearTimeout(t); t = setTimeout(() => fn(...a), ms); }; };
+const slug = s => String(s || 'arquivo').normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-zA-Z0-9]+/g, '-').replace(/^-|-$/g, '').toLowerCase().slice(0, 40) || 'arquivo';
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const dayStamp = () => new Date().toISOString().slice(0, 10);
+function download(name, text, mime) {
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], { type: mime || 'text/plain;charset=utf-8' })); a.download = name;
+  document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+}
+const csvCell = v => '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"';
+
+/* ---------------------------------------------------------- armazenamento */
+const memStore = {}; let storageOK = true;
+const store = {
+  get(k) { try { return localStorage.getItem(k); } catch (e) { storageOK = false; return memStore[k] == null ? null : memStore[k]; } },
+  set(k, v) { try { localStorage.setItem(k, v); return true; } catch (e) { storageOK = false; memStore[k] = v; return false; } },
+  del(k) { try { localStorage.removeItem(k); } catch (e) { storageOK = false; } delete memStore[k]; }
+};
+const DEFAULT_PARAMS = { theme: 'auto', fontSize: 17, reduceMotion: false, contrast: false, name: '', autoSnap: true, snapEvery: 8 };
+function defaults() { return { v: 1, params: Object.assign({}, DEFAULT_PARAMS), read: {}, plan: {}, myTasks: [], notes: [], myq: [], quizHist: [], flags: {}, meta: { created: Date.now(), saves: 0, lastSave: 0 } }; }
+function sanitize(o) {
+  const d = defaults(); if (!o || typeof o !== 'object') return d;
+  const obj = x => x && typeof x === 'object' && !Array.isArray(x) ? x : {}, arr = x => Array.isArray(x) ? x.filter(i => i && typeof i === 'object') : [];
+  d.params = Object.assign(d.params, obj(o.params)); d.params.name = String(d.params.name || '').slice(0, 80);
+  d.read = obj(o.read); d.plan = obj(o.plan); d.flags = obj(o.flags);
+  d.myTasks = arr(o.myTasks).map(x => ({ id: x.id || uid(), t: String(x.t || '').slice(0, 200) })).filter(x => x.t);
+  d.notes = arr(o.notes).map(x => ({ id: x.id || uid(), ts: num(x.ts, Date.now()), title: String(x.title || '').slice(0, 120), tag: ['duvida', 'nota', 'meta', 'ideia'].includes(x.tag) ? x.tag : 'nota', text: String(x.text || '').slice(0, 20000) }));
+  d.myq = arr(o.myq).map(x => ({ id: x.id || uid(), q: String(x.q || '').slice(0, 300), o: (Array.isArray(x.o) ? x.o : []).map(s => String(s).slice(0, 200)).filter(Boolean).slice(0, 5), why: String(x.why || '').slice(0, 400) })).filter(x => x.q && x.o.length >= 2);
+  d.quizHist = arr(o.quizHist).map(x => ({ ts: num(x.ts, Date.now()), hits: num(x.hits, 0), total: Math.max(1, num(x.total, 1)) })).slice(-60);
+  d.meta = Object.assign(d.meta, obj(o.meta));
+  return d;
+}
+let st; try { const raw = store.get(KEY); st = sanitize(raw ? JSON.parse(raw) : null); } catch (e) { st = defaults(); }
+let changeCount = 0;
+function saveNow() { st.meta.saves++; st.meta.lastSave = Date.now(); const ok = store.set(KEY, JSON.stringify(st)); updateStatus(); return ok; }
+const saveSoon = debounce(saveNow, 400);
+function commit(snap = true) { saveSoon(); if (snap && st.params.autoSnap) { changeCount++; if (changeCount >= st.params.snapEvery) { changeCount = 0; takeSnapshot('automático'); } } }
+function getSnaps() { try { return JSON.parse(store.get(SNAPKEY) || '[]'); } catch (e) { return []; } }
+function takeSnapshot(label) {
+  const snaps = getSnaps(), data = JSON.stringify(st); snaps.unshift({ id: uid(), ts: Date.now(), label: label || 'manual', size: data.length, data });
+  while (snaps.length > 5) snaps.pop();
+  if (!store.set(SNAPKEY, JSON.stringify(snaps))) { while (snaps.length > 1) { snaps.pop(); if (store.set(SNAPKEY, JSON.stringify(snaps))) return true; } toast('Armazenamento cheio: não foi possível criar o ponto de restauração.', 'err'); return false; }
+  return true;
+}
+function updateStatus() { const el = $('#statusLine'); if (!el) return; el.textContent = (storageOK ? 'Armazenamento local ativo' : 'Sem armazenamento: dados só na memória — faça backup!') + ' · Motor ' + (wasm ? 'WebAssembly' : 'JS') + (st.meta.lastSave ? ' · salvo ' + new Date(st.meta.lastSave).toLocaleTimeString('pt-BR') : ''); }
+
+/* ------------------------------------------------------------- WebAssembly */
+let wasm = null; const enc = new TextEncoder();
+function jsLev(a, b) { const A = enc.encode(a), B = enc.encode(b); let p = Array.from({ length: B.length + 1 }, (_, i) => i); for (let i = 1; i <= A.length; i++) { const c = [i]; for (let j = 1; j <= B.length; j++) c[j] = Math.min(p[j] + 1, c[j - 1] + 1, p[j - 1] + (A[i - 1] !== B[j - 1] ? 1 : 0)); p = c; } return p[B.length]; }
+function lev(a, b) {
+  if (!wasm) return jsLev(a, b);
+  try { const A = enc.encode(a), B = enc.encode(b); if (A.length > 1000 || B.length > 1000) return jsLev(a, b); const m = new Uint8Array(wasm.memory.buffer); m.set(A, 0); m.set(B, 1024); return wasm.lev(0, A.length, 1024, B.length, 2048); } catch (e) { return jsLev(a, b); }
+}
+function fnv(s) {
+  const B = enc.encode(s);
+  if (wasm && B.length < 60000) { try { new Uint8Array(wasm.memory.buffer).set(B, 0); return wasm.fnv(0, B.length) >>> 0; } catch (e) { /* fallback */ } }
+  let h = 0x811c9dc5; for (const b of B) { h ^= b; h = Math.imul(h, 0x01000193) >>> 0; } return h >>> 0;
+}
+function selfTest() {
+  const cases = [['kitten', 'sitting'], ['', ''], ['abc', ''], ['', 'abc'], ['instalar', 'instalr'], ['café', 'cafe']]; let ok = true, n = 0;
+  cases.forEach(([a, b]) => { n++; if (lev(a, b) !== jsLev(a, b)) ok = false; });
+  let h = 0x811c9dc5; for (const b of enc.encode('hello world')) { h ^= b; h = Math.imul(h, 0x01000193) >>> 0; }
+  const f = fnv('hello world') === h; if (!f) ok = false;
+  return { ok, text: `Distância de edição ${n}/${n} ${ok ? '✔' : '✘'} · hash ${f ? '✔' : '✘'} · motor: ${wasm ? 'WebAssembly' : 'JavaScript'}` };
+}
+async function initWasm() {
+  try { if (!window.WebAssembly) throw new Error('sem WebAssembly'); const bin = Uint8Array.from(atob(WASM_B64), c => c.charCodeAt(0)); const { instance } = await WebAssembly.instantiate(bin, {}); wasm = instance.exports; if (!selfTest().ok) wasm = null; } catch (e) { wasm = null; }
+  updateStatus();
+}
+
+/* ------------------------------------------------------------------- UI */
+function toast(msg, kind) { const d = document.createElement('div'); d.className = 'toast' + (kind === 'err' ? ' err' : ''); d.textContent = msg; $('#toasts').appendChild(d); setTimeout(() => d.remove(), kind === 'err' ? 6000 : 3200); }
+function confirmDlg(msg, opt = {}) {
+  return new Promise(resolve => {
+    const ov = document.createElement('div'); ov.className = 'overlay';
+    ov.innerHTML = `<div class="modal" role="dialog" aria-modal="true" aria-label="Confirmação"><p style="margin-top:0">${esc(msg)}</p>${opt.typed ? `<label for="cfType">Digite <b>${esc(opt.typed)}</b> para confirmar</label><input type="text" id="cfType" autocomplete="off">` : ''}<div class="row end" style="margin-top:1rem"><button class="btn" data-r="0">Cancelar</button><button class="btn ${opt.danger === false ? 'primary' : 'danger'}" data-r="1" ${opt.typed ? 'disabled' : ''}>${esc(opt.ok || 'Confirmar')}</button></div></div>`;
+    const done = v => { document.removeEventListener('keydown', onKey, true); ov.remove(); resolve(v); };
+    const onKey = e => { if (e.key === 'Escape') { e.preventDefault(); done(false); } };
+    ov.addEventListener('click', e => { const b = e.target.closest('[data-r]'); if (b) done(b.dataset.r === '1'); else if (e.target === ov) done(false); });
+    document.addEventListener('keydown', onKey, true); document.body.appendChild(ov);
+    const inp = $('#cfType', ov); if (inp) { inp.addEventListener('input', () => { $('[data-r="1"]', ov).disabled = inp.value.trim().toUpperCase() !== opt.typed; }); inp.focus(); } else $('[data-r="0"]', ov).focus();
+  });
+}
+function applyParams() { const p = st.params, r = document.documentElement; r.dataset.theme = ['auto', 'light', 'dark'].includes(p.theme) ? p.theme : 'auto'; r.style.setProperty('--fs', clamp(num(p.fontSize, 17), 13, 26) + 'px'); r.dataset.rm = p.reduceMotion ? '1' : '0'; r.dataset.contrast = p.contrast ? '1' : '0'; }
+const btn = (act, label, o = {}) => `<button class="btn ${o.cls || ''}" data-act="${act}"${Object.entries(o.d || {}).map(([k, v]) => ` data-${k}="${esc(v)}"`).join('')}${o.dis ? ' disabled' : ''}${o.title ? ` title="${esc(o.title)}"` : ''}>${label}</button>`;
+const bar = p => `<div class="bar" role="progressbar" aria-valuenow="${clamp(Math.round(p), 0, 100)}" aria-valuemin="0" aria-valuemax="100"><i style="width:${clamp(p, 0, 100)}%"></i></div>`;
+const callout = (t, body, kind) => `<div class="callout ${kind || ''}"><b class="t">${esc(t)}</b>${md(body)}</div>`;
+const pct = (a, b) => b ? Math.round(a / b * 100) : 0;
+
+/* ------------------------------------------------------------------ busca */
+const norm = s => String(s == null ? '' : s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9\s]/g, ' ').replace(/\s+/g, ' ').trim();
+function matchScore(qTokens, text) {
+  const words = norm(text).split(' ').filter(Boolean); let total = 0;
+  for (const q of qTokens) {
+    let best = 0;
+    for (const w of words) {
+      if (w === q) { best = 4; break; }
+      if (w.startsWith(q) && q.length >= 3) best = Math.max(best, 3);
+      else if (q.startsWith(w) && w.length >= 5) best = Math.max(best, 2);
+      else if (q.length >= 5 && Math.abs(w.length - q.length) <= 2) { const d = lev(q, w); if (d <= (q.length >= 9 ? 2 : 1)) best = Math.max(best, 1); }
+    }
+    if (!best) return 0; total += best;
+  }
+  return total;
+}
+function searchAll(q) {
+  const qt = norm(q).split(' ').filter(w => w.length >= 2); if (!qt.length) return [];
+  const out = [], add = (kind, title, snippet, to, text) => { const s = matchScore(qt, text); if (s) out.push({ kind, title, snippet, to, s }); };
+  D.faq.forEach((f, i) => add('Dúvida', f.q, f.a, { tab: 'duvidas', sub: 'faq', arg: 'f' + i }, f.q + ' ' + f.a));
+  D.glossary.forEach((g, i) => add('Glossário', g.t, g.d, { tab: 'duvidas', sub: 'glossario', arg: 'g' + i }, g.t + ' ' + g.d));
+  D.trouble.forEach((t, i) => add('Problema', t.s, t.steps[0], { tab: 'duvidas', sub: 'problemas', arg: 'p' + i }, t.s + ' ' + t.steps.join(' ')));
+  D.tour.forEach(t => add('Tela', t.name, t.resumo, { tab: 'tour', sub: t.id }, t.name + ' ' + t.resumo + ' ' + t.como.join(' ') + ' ' + t.botoes.map(b => b[0] + ' ' + b[1]).join(' ')));
+  D.install.steps.forEach((s, i) => add('Instalar', s.t, s.d, { tab: 'instalar', arg: 'i' + i }, s.t + ' ' + s.d));
+  return out.sort((a, b) => b.s - a.s).slice(0, 40);
+}
+
+/* ---------------------------------------------------------- progresso */
+const planTasks = () => D.plan.days.flatMap(d => d.tasks).concat(st.myTasks.map(t => ({ id: 'my.' + t.id, t: t.t })));
+function prog() {
+  const inst = D.install.steps.filter((s, i) => st.read['i' + i]).length, tour = D.tour.filter(t => st.read['t.' + t.id]).length;
+  const tasks = planTasks(), done = tasks.filter(t => st.plan[t.id]).length;
+  const best = st.quizHist.length ? Math.max(...st.quizHist.map(h => Math.round(h.hits / h.total * 100))) : 0;
+  const parts = [pct(inst, D.install.steps.length), pct(tour, D.tour.length), pct(done, tasks.length), Math.min(100, Math.round(best / 70 * 100))];
+  return { inst, instTot: D.install.steps.length, tour, tourTot: D.tour.length, done, tasksTot: tasks.length, best, overall: Math.round(parts.reduce((a, b) => a + b, 0) / 4), parts };
+}
+const certReady = () => { const p = prog(); return p.tour === p.tourTot && p.best >= 70; };
+
+/* ------------------------------------------------------------------ rotas */
+const TABS = [['inicio', 'Início', '🏠'], ['instalar', 'Baixar e abrir', '⬇️'], ['tour', 'Tour das telas', '🧭'], ['metodo', 'Como estudar', '📅'], ['duvidas', 'Dúvidas', '❓'], ['teste', 'Teste', '✅'], ['caderno', 'Meu caderno', '📝'], ['params', 'Parâmetros', '⚙️'], ['dados', 'Backup & Reset', '💾'], ['imprimir', 'Imprimir', '🖨️'], ['sobre', 'Sobre & Apoio', '❤️']];
+const route = { tab: 'inicio', sub: '', arg: '' };
+const ui = { q: '', quiz: null, qEdit: null, qf: { q: '', o1: '', o2: '', o3: '', why: '' }, nf: { title: '', tag: 'nota', text: '' }, nEdit: null, nTag: '', nQ: '', tf: '', glLetter: '', print: { capa: true, instalar: true, tour: true, plano: true, faq: true, glossario: true, problemas: true }, imp: { how: 'replace' }, reset: {} };
+function parseHash() { const h = location.hash.replace(/^#\/?/, '').split('/'); route.tab = TABS.some(x => x[0] === h[0]) ? h[0] : 'inicio'; route.sub = decodeURIComponent(h[1] || ''); route.arg = decodeURIComponent(h[2] || ''); }
+function go(tab, sub = '', arg = '') { const h = '#/' + tab + (sub ? '/' + encodeURIComponent(sub) : (arg ? '/-' : '')) + (arg ? '/' + encodeURIComponent(arg) : ''); if (location.hash === h) { parseHash(); render(); } else location.hash = h; }
+function render() {
+  $('#tabs').innerHTML = TABS.map(([k, l, ic]) => `<button role="tab" data-act="tab" data-tab="${k}" aria-selected="${route.tab === k}">${ic} ${l}</button>`).join('');
+  const V = { inicio: vInicio, instalar: vInstalar, tour: vTour, metodo: vMetodo, duvidas: vDuvidas, teste: vTeste, caderno: vCaderno, params: vParams, dados: vDados, imprimir: vImprimir, sobre: vSobre };
+  try { $('#view').innerHTML = V[route.tab](); } catch (e) { console.error(e); $('#view').innerHTML = `<div class="card"><h2>Erro ao exibir esta tela</h2><p>${esc(e.message)}</p></div>`; }
+  updateStatus();
+  const sel = $('[aria-selected="true"]', $('#tabs')); if (sel && sel.scrollIntoView) { try { sel.scrollIntoView({ block: 'nearest', inline: 'center' }); } catch (e) { /* ignore */ } }
+  const tgt = route.arg ? $('#' + CSS.escape('x-' + route.arg)) : null; if (tgt) { tgt.scrollIntoView({ block: 'center' }); tgt.classList.add('flash'); if (tgt.tagName === 'DETAILS') tgt.open = true; }
+}
+
+/* ============================================================ VIEWS */
+function vInicio() {
+  const p = prog(), last = st.flags.last;
+  return `<section class="card hero"><div class="split"><div><p class="eyebrow">Cartilha do aluno · gratuita</p><h1 class="h1">${esc(D.hero.title)}</h1><p class="lead">${md(D.hero.lead)}</p>
+    <div class="row">${btn('go', '▶ Começar pelo passo a passo', { cls: 'primary big', d: { tab: 'instalar' } })}${btn('go', '🧭 Ir ao tour das telas', { cls: 'big', d: { tab: 'tour' } })}${last && last !== 'inicio' ? btn('go', '↩ Continuar de onde parei', { d: { tab: last } }) : ''}</div></div>
+    <div class="card inner"><h3>Seu progresso na cartilha</h3><div class="stat"><b>${p.overall}%</b><span>geral</span>${bar(p.overall)}</div>
+    <div class="mini"><span>Passos de instalação</span><span>${p.inst}/${p.instTot}</span>${bar(p.parts[0])}<span>Telas lidas</span><span>${p.tour}/${p.tourTot}</span>${bar(p.parts[1])}<span>Plano de estudo</span><span>${p.done}/${p.tasksTot}</span>${bar(p.parts[2])}<span>Teste (meta 70%)</span><span>${p.best}%</span>${bar(p.parts[3])}</div></div></div></section>
+  <div class="grid g3" style="margin-top:1rem">${D.hero.cards.map(c => `<div class="card"><div class="pic">${c.i}</div><h3>${esc(c.t)}</h3><p class="muted">${md(c.d)}</p></div>`).join('')}</div>
+  <h2 class="sec" style="margin-top:1.6rem">🗺️ ${esc(D.course.title)}</h2><p class="muted">${md(D.course.lead)}</p>
+  <div class="grid g3">${D.course.items.map(c => `<div class="card"><span class="pill">${esc(c.n)}</span><h3 style="margin:.4rem 0">${esc(c.t)}</h3><p class="muted small">${md(c.d)}</p></div>`).join('')}</div>
+  <h2 class="sec" style="margin-top:1.6rem">⭐ As ${D.golden.length} regras de ouro</h2><div class="grid g2">${D.golden.map((g, i) => `<div class="card gold"><b class="num">${i + 1}</b><div><strong>${esc(g.t)}</strong><p class="muted small" style="margin:.2rem 0 0">${md(g.d)}</p></div></div>`).join('')}</div>`;
+}
+function vInstalar() {
+  const I = D.install;
+  return `<h2 class="sec">⬇️ Baixar e abrir o app</h2><p class="muted">${md(I.intro)}</p>
+  <div class="steps">${I.steps.map((s, i) => `<div class="step ${st.read['i' + i] ? 'done' : ''}" id="x-i${i}"><div class="sn">${i + 1}</div><div class="sb"><h3>${esc(s.t)}</h3><p>${md(s.d)}</p>${s.tip ? callout('Dica', s.tip) : ''}${s.warn ? callout('Atenção', s.warn, 'warn') : ''}<label class="inline"><input type="checkbox" data-in="read" data-k="i${i}" ${st.read['i' + i] ? 'checked' : ''}> Já fiz este passo</label></div></div>`).join('')}</div>
+  <h3 style="margin-top:1.4rem">📱 Em cada aparelho</h3><div class="grid g2">${I.devices.map(d => `<div class="card"><h4>${esc(d.n)}</h4><ol>${d.s.map(x => `<li>${md(x)}</li>`).join('')}</ol></div>`).join('')}</div>
+  <h3 style="margin-top:1.4rem">💾 Onde ficam os seus dados</h3>${I.storage.map(x => callout(x.t, x.d, x.k)).join('')}
+  <h3 style="margin-top:1.4rem">🔒 Segurança e privacidade</h3><ul class="checks2">${I.safety.map(x => `<li>${md(x)}</li>`).join('')}</ul>
+  <h3 style="margin-top:1.4rem">🔄 Atualizar para uma versão nova</h3><ol>${I.update.map(x => `<li>${md(x)}</li>`).join('')}</ol>`;
+}
+function tourScreenHTML(t, print) {
+  return `<div class="card tourcard"><div class="uhead"><span class="uem">${t.icon}</span><div><div class="un">Aba “${esc(t.name)}”</div><h2 style="margin:0">${esc(t.titulo)}</h2></div></div><p class="lead">${md(t.resumo)}</p>
+  <h3>Para que serve</h3><p>${md(t.para)}</p><h3>Como usar, passo a passo</h3><ol>${t.como.map(x => `<li>${md(x)}</li>`).join('')}</ol>
+  <h3>Botões e campos desta tela</h3><div class="tablewrap"><table><thead><tr><th>Botão / campo</th><th>O que faz</th></tr></thead><tbody>${t.botoes.map(b => `<tr><td><b>${esc(b[0])}</b></td><td>${md(b[1])}</td></tr>`).join('')}</tbody></table></div>
+  ${t.dicas && t.dicas.length ? `<h3>Dicas</h3><ul>${t.dicas.map(x => `<li>${md(x)}</li>`).join('')}</ul>` : ''}${t.cuidados && t.cuidados.length ? callout('Cuidados', t.cuidados.map(x => '• ' + x).join('\n'), 'warn').replace(/\n/g, '<br>') : ''}</div>`;
+}
+function vTour() {
+  const cur = D.tour.find(t => t.id === route.sub) || D.tour[0], idx = D.tour.indexOf(cur), read = !!st.read['t.' + cur.id];
+  st.flags.lastTour = cur.id;
+  return `<h2 class="sec">🧭 Tour das telas</h2><p class="muted">${md(D.tourIntro)}</p>
+  <div class="mapchips" role="tablist" aria-label="Abas do app">${D.tour.map(t => `<button class="chipb ${t.id === cur.id ? 'on' : ''} ${st.read['t.' + t.id] ? 'read' : ''}" data-act="tour" data-id="${t.id}">${t.icon} ${esc(t.name)}${st.read['t.' + t.id] ? ' ✓' : ''}</button>`).join('')}</div>
+  ${tourScreenHTML(cur)}
+  <div class="row" style="margin-top:1rem">${btn('tour-read', read ? '↺ Desmarcar como lida' : '✓ Marcar como lida', { cls: read ? '' : 'primary', d: { id: cur.id } })}<span class="grow"></span>${idx > 0 ? btn('tour', '← ' + D.tour[idx - 1].name, { d: { id: D.tour[idx - 1].id } }) : ''}${idx < D.tour.length - 1 ? btn('tour', D.tour[idx + 1].name + ' →', { cls: 'primary', d: { id: D.tour[idx + 1].id } }) : btn('go', 'Próximo: Como estudar →', { cls: 'primary', d: { tab: 'metodo' } })}</div>`;
+}
+function vMetodo() {
+  const tasks = planTasks(), done = tasks.filter(t => st.plan[t.id]).length;
+  return `<h2 class="sec">📅 Como estudar</h2><p class="muted">${md(D.method.lead)}</p>
+  <div class="grid g3">${D.method.cards.map(c => `<div class="card"><div class="pic">${c.i}</div><h3>${esc(c.t)}</h3><p class="muted small">${md(c.d)}</p></div>`).join('')}</div>
+  <h2 class="sec" style="margin-top:1.6rem">✅ ${esc(D.plan.title)}</h2><p class="muted">${md(D.plan.lead)}</p><div class="card"><div class="row" style="justify-content:space-between"><strong>${done} de ${tasks.length} tarefas</strong>${btn('plan-reset', 'Desmarcar tudo', { cls: 'small' })}</div>${bar(pct(done, tasks.length))}</div>
+  ${D.plan.days.map((d, i) => { const dn = d.tasks.filter(t => st.plan[t.id]).length; return `<div class="card day ${dn === d.tasks.length ? 'done' : ''}"><div class="row" style="justify-content:space-between"><h3 style="margin:0">Dia ${i + 1} · ${esc(d.title)}</h3><span class="pill ${dn === d.tasks.length ? 'ok' : ''}">${dn}/${d.tasks.length}</span></div><p class="muted small">${md(d.goal)}</p>${d.tasks.map(t => `<label class="task"><input type="checkbox" data-in="plan" data-k="${esc(t.id)}" ${st.plan[t.id] ? 'checked' : ''}> <span>${md(t.t)}</span></label>`).join('')}</div>`; }).join('')}
+  <div class="card"><h3>➕ Minhas tarefas</h3><div class="row"><input type="text" id="myTask" data-in="mytask" placeholder="Escreva uma tarefa sua…" maxlength="200" style="flex:1;min-width:200px">${btn('task-add', 'Adicionar', { cls: 'primary' })}${btn('task-clear', '🧹 Limpar campo', { cls: 'small' })}</div>${st.myTasks.map(t => `<div class="item"><label class="task" style="margin:0"><input type="checkbox" data-in="plan" data-k="my.${esc(t.id)}" ${st.plan['my.' + t.id] ? 'checked' : ''}> <span>${esc(t.t)}</span></label><div class="acts">${btn('task-edit', '✏️', { cls: 'small', d: { id: t.id }, title: 'Editar' })}${btn('task-del', '🗑', { cls: 'small danger', d: { id: t.id }, title: 'Excluir' })}</div></div>`).join('') || '<p class="muted small">Você ainda não criou tarefas próprias.</p>'}</div>`;
+}
+function faqHTML() { return D.faq.map((f, i) => `<details class="ans" id="x-f${i}"><summary>${esc(f.q)}</summary><p>${md(f.a)}</p></details>`).join(''); }
+function glossHTML() {
+  const list = D.glossary.map((g, i) => ({ g, i })).sort((a, b) => a.g.t.localeCompare(b.g.t, 'pt-BR')), letters = [...new Set(list.map(x => norm(x.g.t).charAt(0).toUpperCase()))];
+  const shown = ui.glLetter ? list.filter(x => norm(x.g.t).charAt(0).toUpperCase() === ui.glLetter) : list;
+  return `<div class="chips" style="margin-bottom:.6rem"><button class="chipb ${ui.glLetter ? '' : 'on'}" data-act="gl-letter" data-l="">Todas</button>${letters.map(l => `<button class="chipb ${ui.glLetter === l ? 'on' : ''}" data-act="gl-letter" data-l="${l}">${l}</button>`).join('')}</div>` + `<dl class="gloss">${shown.map(x => `<div id="x-g${x.i}"><dt>${esc(x.g.t)}</dt><dd>${md(x.g.d)}</dd></div>`).join('')}</dl>`;
+}
+function troubleHTML() { return D.trouble.map((t, i) => `<details class="ans" id="x-p${i}"><summary>${esc(t.s)}</summary><ol>${t.steps.map(s => `<li>${md(s)}</li>`).join('')}</ol></details>`).join('') + callout('Ainda não resolveu?', 'Faça um **backup** (aba Backup & Reset) antes de tentar qualquer reset e procure ajuda na página do projeto no GitHub (aba *Issues*), descrevendo o que você viu na tela e qual navegador usa.'); }
+function vDuvidas() {
+  const sub = ['faq', 'glossario', 'problemas'].includes(route.sub) ? route.sub : 'faq', q = ui.q.trim();
+  let body;
+  if (q) { const r = searchAll(q); body = r.length ? `<p class="muted small">${r.length} resultado(s) para “${esc(q)}”</p>${r.map(x => `<div class="item"><div class="body"><span class="pill">${x.kind}</span> <b>${esc(x.title)}</b><div class="small muted">${esc(String(x.snippet).slice(0, 160))}${String(x.snippet).length > 160 ? '…' : ''}</div></div><div class="acts">${btn('open-result', 'Abrir', { cls: 'small', d: { tab: x.to.tab, sub: x.to.sub || '', arg: x.to.arg || '' } })}</div></div>`).join('')}` : '<div class="empty">Nada encontrado. Tente outra palavra ou veja o glossário.</div>'; }
+  else body = sub === 'faq' ? faqHTML() : sub === 'glossario' ? glossHTML() : troubleHTML();
+  return `<h2 class="sec">❓ Dúvidas</h2><div class="row"><input type="search" id="gq" data-in="gq" placeholder="Pesquisar em toda a cartilha (aceita pequenos erros de digitação)…" value="${esc(ui.q)}" style="max-width:520px" aria-label="Pesquisar">${btn('gq-clear', '🧹 Limpar', { cls: 'small' })}</div>
+  <div class="sub" role="tablist" style="margin-top:.8rem">${[['faq', 'Perguntas frequentes (' + D.faq.length + ')'], ['glossario', 'Glossário (' + D.glossary.length + ')'], ['problemas', 'Resolver problemas (' + D.trouble.length + ')']].map(([k, l]) => `<button data-act="go" data-tab="duvidas" data-sub="${k}" aria-selected="${!q && sub === k}">${l}</button>`).join('')}</div><div id="duvBody">${body}</div>`;
+}
+function allQuestions() { return D.quiz.map(q => ({ q: q.q, o: q.o, why: q.why })).concat(st.myq.map(x => ({ q: x.q, o: x.o, why: x.why || 'Pergunta criada por você.', mine: true }))); }
+function vTeste() {
+  const Q = ui.quiz, best = st.quizHist.length ? Math.max(...st.quizHist.map(h => Math.round(h.hits / h.total * 100))) : null, mine = st.myq, f = ui.qf;
+  let head;
+  if (!Q) head = `<div class="card"><h3>Você entendeu a cartilha?</h3><p class="muted">${allQuestions().length} perguntas de múltipla escolha, em ordem aleatória. Meta: <b>70%</b>. ${best != null ? `Seu melhor resultado: <b>${best}%</b>.` : ''}</p><div class="row">${btn('quiz-start', '▶ Começar o teste', { cls: 'primary big' })}</div></div>`;
+  else if (Q.done) { const p = Math.round(Q.hits / Q.qs.length * 100); head = `<div class="card center"><h2>${p >= 70 ? '🎉 Muito bem!' : '📖 Vale rever a cartilha'}</h2><div class="bigstat">${p}%</div><p>${Q.hits} de ${Q.qs.length} acertos. ${p >= 70 ? 'Você atingiu a meta.' : 'A meta é 70%: releia as telas marcadas e tente de novo.'}</p><div class="row" style="justify-content:center">${btn('quiz-start', 'Refazer', { cls: 'primary' })}${btn('quiz-close', 'Fechar')}</div></div>`; }
+  else { const q = Q.qs[Q.i]; head = `<div class="card"><div class="row" style="justify-content:space-between"><span class="pill">Pergunta ${Q.i + 1} de ${Q.qs.length}</span>${btn('quiz-close', '✕ Sair', { cls: 'small' })}</div>${bar(pct(Q.i, Q.qs.length))}<h3 style="margin-top:.8rem">${esc(q.q)}</h3>${q.opts.map((o, i) => `<button class="opt ${Q.picked == null ? '' : o.ok ? 'right' : Q.picked === i ? 'wrong' : ''}" data-act="quiz-pick" data-i="${i}" ${Q.picked != null ? 'disabled' : ''}>${esc(o.t)}</button>`).join('')}${Q.picked != null ? `<div class="fb ${q.opts[Q.picked].ok ? 'ok' : 'bad'}"><b>${q.opts[Q.picked].ok ? 'Correto!' : 'Não foi dessa vez.'}</b> ${md(q.why)}</div><div class="row end">${btn('quiz-next', Q.i + 1 < Q.qs.length ? 'Próxima →' : 'Ver resultado', { cls: 'primary' })}</div>` : ''}</div>`; }
+  return `<h2 class="sec">✅ Teste</h2>${head}
+  <div class="split" style="margin-top:1rem"><div class="card"><h3>➕ ${ui.qEdit ? 'Editar minha pergunta' : 'Criar minha pergunta'}</h3><label for="qfQ">Pergunta</label><input type="text" id="qfQ" data-in="qf-q" value="${esc(f.q)}"><label for="qf1">Resposta correta</label><input type="text" id="qf1" data-in="qf-o1" value="${esc(f.o1)}"><label for="qf2">Resposta errada 1</label><input type="text" id="qf2" data-in="qf-o2" value="${esc(f.o2)}"><label for="qf3">Resposta errada 2 (opcional)</label><input type="text" id="qf3" data-in="qf-o3" value="${esc(f.o3)}"><label for="qfW">Explicação (opcional)</label><input type="text" id="qfW" data-in="qf-why" value="${esc(f.why)}"><div class="row" style="margin-top:.7rem">${btn('myq-save', ui.qEdit ? '💾 Salvar edição' : '➕ Adicionar', { cls: 'primary' })}${btn('myq-clear', '🧹 Limpar campos')}${ui.qEdit ? btn('myq-cancel', 'Cancelar') : ''}</div></div>
+  <div class="card"><h3>Minhas perguntas (${mine.length})</h3>${mine.length ? mine.map(x => `<div class="item"><div class="body"><b>${esc(x.q)}</b><div class="small muted">✔ ${esc(x.o[0])}</div></div><div class="acts">${btn('myq-edit', '✏️', { cls: 'small', d: { id: x.id } })}${btn('myq-del', '🗑', { cls: 'small danger', d: { id: x.id } })}</div></div>`).join('') + `<div class="row end">${btn('myq-delall', 'Excluir todas', { cls: 'small danger' })}</div>` : '<p class="muted">Crie perguntas para treinar o que mais importa para você. Elas entram no teste.</p>'}</div></div>
+  <h3 style="margin-top:1.2rem">🕘 Histórico</h3>${st.quizHist.length ? `<div class="card">${st.quizHist.slice().reverse().slice(0, 12).map(h => `<div class="item"><div class="body">${fmtDate(h.ts)}</div><div class="acts"><span class="pill ${Math.round(h.hits / h.total * 100) >= 70 ? 'ok' : 'warn'}">${Math.round(h.hits / h.total * 100)}% · ${h.hits}/${h.total}</span></div></div>`).join('')}<div class="row end">${btn('hist-clear', 'Limpar histórico', { cls: 'small danger' })}</div></div>` : '<div class="empty">Nenhuma tentativa ainda.</div>'}`;
+}
+const TAGS = { duvida: '❓ Dúvida', nota: '📝 Anotação', meta: '🎯 Meta', ideia: '💡 Ideia' };
+function noteListHTML() {
+  let list = st.notes.slice().sort((a, b) => b.ts - a.ts); if (ui.nTag) list = list.filter(n => n.tag === ui.nTag);
+  const q = norm(ui.nQ); if (q) list = list.filter(n => norm(n.title + ' ' + n.text).includes(q));
+  return list.length ? list.map(n => `<div class="item"><div class="body"><span class="pill">${TAGS[n.tag]}</span> <b>${esc(n.title || 'Sem título')}</b> <span class="muted small">${fmtDate(n.ts)}</span><div class="small" style="white-space:pre-wrap">${esc(n.text.slice(0, 300))}${n.text.length > 300 ? '…' : ''}</div></div><div class="acts">${btn('note-edit', '✏️', { cls: 'small', d: { id: n.id }, title: 'Editar' })}${btn('note-del', '🗑', { cls: 'small danger', d: { id: n.id }, title: 'Excluir' })}</div></div>`).join('') : '<div class="empty">Nenhuma anotação encontrada.</div>';
+}
+function vCaderno() {
+  const f = ui.nf;
+  return `<h2 class="sec">📝 Meu caderno</h2><p class="muted">Anote dúvidas, metas e descobertas. Fica salvo só neste navegador — entra no backup.</p>
+  <div class="split"><div class="card"><h3>${ui.nEdit ? '✏️ Editar anotação' : '➕ Nova anotação'}</h3><label for="nfT">Título</label><input type="text" id="nfT" data-in="nf-title" value="${esc(f.title)}" maxlength="120"><label for="nfG">Tipo</label><select id="nfG" data-in="nf-tag">${Object.entries(TAGS).map(([k, l]) => `<option value="${k}" ${f.tag === k ? 'selected' : ''}>${l}</option>`).join('')}</select><label for="nfX">Texto</label><textarea id="nfX" data-in="nf-text" rows="7">${esc(f.text)}</textarea><div class="row" style="margin-top:.7rem">${btn('note-save', ui.nEdit ? '💾 Salvar edição' : '💾 Salvar anotação', { cls: 'primary' })}${btn('note-clear', '🧹 Limpar campos')}${ui.nEdit ? btn('note-cancel', 'Cancelar') : ''}</div></div>
+  <div class="card"><h3>Minhas anotações (${st.notes.length})</h3><div class="row"><input type="search" data-in="nq" placeholder="Buscar…" value="${esc(ui.nQ)}" style="flex:1;min-width:140px" aria-label="Buscar anotações"><select data-in="ntag" aria-label="Filtrar por tipo"><option value="">Todos os tipos</option>${Object.entries(TAGS).map(([k, l]) => `<option value="${k}" ${ui.nTag === k ? 'selected' : ''}>${l}</option>`).join('')}</select></div><div id="noteList" style="margin-top:.6rem">${noteListHTML()}</div>${st.notes.length ? `<div class="row end" style="margin-top:.6rem">${btn('notes-txt', '⬇ TXT', { cls: 'small' })}${btn('notes-csv', '⬇ CSV', { cls: 'small' })}${btn('notes-delall', 'Excluir todas', { cls: 'small danger' })}</div>` : ''}</div></div>`;
+}
+function vParams() {
+  const p = st.params, row = (l, c, h) => `<div class="prow2"><div><label>${l}</label>${h ? `<div class="small muted">${h}</div>` : ''}</div><div>${c}</div></div>`;
+  return `<h2 class="sec">⚙️ Parâmetros</h2><div class="card">${row('Tema visual', `<select data-param="theme"><option value="auto" ${p.theme === 'auto' ? 'selected' : ''}>Automático (segue o aparelho)</option><option value="light" ${p.theme === 'light' ? 'selected' : ''}>Claro</option><option value="dark" ${p.theme === 'dark' ? 'selected' : ''}>Escuro</option></select>`)}
+  ${row('Tamanho do texto: <b id="fsVal">' + p.fontSize + ' px</b>', `<input type="range" min="14" max="26" step="1" data-param="fontSize" value="${p.fontSize}" aria-label="Tamanho do texto">`, 'Aumente se tiver dificuldade para ler.')}
+  ${row('Alto contraste', `<label class="inline"><input type="checkbox" data-param="contrast" ${p.contrast ? 'checked' : ''}> Cores mais fortes e bordas mais marcadas</label>`)}
+  ${row('Acessibilidade', `<label class="inline"><input type="checkbox" data-param="reduceMotion" ${p.reduceMotion ? 'checked' : ''}> Reduzir animações</label>`)}
+  ${row('Seu nome', `<input type="text" data-param="name" value="${esc(p.name)}" maxlength="80" placeholder="Usado no certificado de leitura" aria-label="Seu nome">`, 'Opcional. Fica só neste aparelho.')}
+  ${row('Pontos de restauração', `<label class="inline"><input type="checkbox" data-param="autoSnap" ${p.autoSnap ? 'checked' : ''}> Criar automaticamente</label><div style="margin-top:.4rem">a cada <input type="number" min="2" max="100" data-param="snapEvery" value="${p.snapEvery}" style="width:5rem" aria-label="Intervalo"> alterações</div>`)}
+  <div class="row end" style="margin-top:1rem">${btn('params-reset', '↺ Restaurar parâmetros padrão', { cls: 'danger' })}</div></div>`;
+}
+function makeBackup() { const data = JSON.stringify(st); return JSON.stringify({ app: 'CARTILHA-' + D.brand, version: VERSION, ts: Date.now(), checksum: fnv(data).toString(16), data: JSON.parse(data) }, null, 1); }
+function mergeState(a, b) {
+  const m = clone(a); Object.assign(m.read, Object.fromEntries(Object.entries(b.read).filter(([k, v]) => v))); Object.assign(m.plan, Object.fromEntries(Object.entries(b.plan).filter(([k, v]) => v)));
+  const addBy = (k) => { const ids = new Set(m[k].map(x => x.id)); b[k].forEach(x => { if (!ids.has(x.id)) m[k].push(x); }); };
+  ['myTasks', 'notes', 'myq'].forEach(addBy);
+  const seen = new Set(m.quizHist.map(h => h.ts)); b.quizHist.forEach(h => { if (!seen.has(h.ts)) m.quizHist.push(h); }); m.quizHist.sort((x, y) => x.ts - y.ts); m.quizHist = m.quizHist.slice(-60);
+  return m;
+}
+const RESET_PARTS = [['progress', 'Progresso (passos, telas lidas, plano, histórico do teste)', s => { s.read = {}; s.plan = {}; s.quizHist = []; }], ['notes', 'Meu caderno', s => { s.notes = []; }], ['mine', 'Minhas tarefas e perguntas', s => { s.myTasks = []; s.myq = []; }], ['params', 'Parâmetros', s => { s.params = Object.assign({}, DEFAULT_PARAMS); }]];
+function vDados() {
+  const snaps = getSnaps(), size = JSON.stringify(st).length;
+  return `<h2 class="sec">💾 Backup & Reset</h2><p class="muted">Aqui você protege o que fez nesta cartilha (progresso, anotações, perguntas). ${storageOK ? 'Ocupação: ' + fmtBytes(size) + '.' : '<b>Armazenamento indisponível: dados só na memória.</b>'}</p>
+  <div class="grid g2"><div class="card"><h3>⬇ Exportar backup</h3><p class="small muted">Gera um arquivo .json com verificação de integridade (checksum calculado em WebAssembly).</p><div class="row">${btn('backup-export', 'Baixar backup', { cls: 'primary' })}${btn('save-now', '💾 Salvar agora')}</div></div>
+  <div class="card"><h3>⬆ Importar backup</h3><div class="row"><label class="inline"><input type="radio" name="impMode" value="replace" data-in="imp" ${ui.imp.how === 'replace' ? 'checked' : ''}> substituir tudo</label><label class="inline"><input type="radio" name="impMode" value="merge" data-in="imp" ${ui.imp.how === 'merge' ? 'checked' : ''}> mesclar</label></div><div class="row" style="margin-top:.6rem">${btn('backup-import', 'Escolher arquivo .json…')}</div></div></div>
+  <div class="card" style="margin-top:1rem"><h3>🕘 Pontos de restauração (${snaps.length}/5)</h3><div class="row">${btn('snap-new', '＋ Criar ponto agora', { cls: 'small primary' })}</div>${snaps.length ? snaps.map(s => `<div class="item"><div class="body"><b>${esc(s.label)}</b> <span class="muted small">${fmtDate(s.ts)} · ${fmtBytes(s.size)}</span></div><div class="acts">${btn('snap-restore', 'Restaurar', { cls: 'small', d: { id: s.id } })}${btn('snap-del', '🗑', { cls: 'small danger', d: { id: s.id } })}</div></div>`).join('') : '<p class="muted small">Nenhum ponto ainda.</p>'}</div>
+  <div class="card" style="margin-top:1rem"><h3>🧹 Reset parcial</h3><p class="small muted">Marque o que apagar. Um ponto de restauração é criado antes.</p>${RESET_PARTS.map(([k, l]) => `<label class="inline" style="display:flex;margin:.3rem 0"><input type="checkbox" data-in="reset-part" data-k="${k}" ${ui.reset[k] ? 'checked' : ''}> ${l}</label>`).join('')}<div class="row" style="margin-top:.6rem">${btn('reset-partial', 'Apagar selecionados', { cls: 'danger' })}</div></div>
+  <div class="card" style="margin-top:1rem;border-color:var(--bad)"><h3>⚠️ Reset geral</h3><p class="small muted">Apaga tudo desta cartilha, inclusive os pontos de restauração. Não afeta os dados do app do curso (eles têm seu próprio backup). Exige digitar RESETAR.</p><div class="row">${btn('reset-all', 'Reset geral', { cls: 'danger' })}</div></div>
+  <div class="card" style="margin-top:1rem"><h3>🔬 Autoteste do motor</h3><div class="row">${btn('selftest', 'Executar autoteste', { cls: 'small' })}<span id="selftestOut" class="small"></span></div></div>`;
+}
+/* ---- impressão */
+function printSection(k) {
+  const h2 = t => `<h2>${t}</h2>`;
+  if (k === 'capa') return `<div class="coverpg"><h1>${esc(D.brand)}</h1><h2>${esc(D.name)}</h2><p>Cartilha do aluno</p><p>${md(D.hero.lead)}</p><p class="small">© Carlos Alberto Reis 2026 · Apoie o projeto: chave Pix ${PIX}</p></div>`;
+  if (k === 'instalar') { const I = D.install; return `<div class="pg">${h2('Baixar e abrir o app')}<p>${md(I.intro)}</p><ol>${I.steps.map(s => `<li><b>${esc(s.t)}</b> — ${md(s.d)}${s.tip ? ` <em>Dica: ${md(s.tip)}</em>` : ''}${s.warn ? ` <em>Atenção: ${md(s.warn)}</em>` : ''}</li>`).join('')}</ol><h3>Em cada aparelho</h3>${I.devices.map(d => `<h4>${esc(d.n)}</h4><ol>${d.s.map(x => `<li>${md(x)}</li>`).join('')}</ol>`).join('')}<h3>Onde ficam seus dados</h3>${I.storage.map(x => `<p><b>${esc(x.t)}.</b> ${md(x.d)}</p>`).join('')}<h3>Segurança</h3><ul>${I.safety.map(x => `<li>${md(x)}</li>`).join('')}</ul></div>`; }
+  if (k === 'tour') return `<div class="pg">${h2('Tour das telas')}${D.tour.map(t => tourScreenHTML(t, true)).join('')}</div>`;
+  if (k === 'plano') return `<div class="pg">${h2(esc(D.plan.title))}<p>${md(D.plan.lead)}</p>${D.plan.days.map((d, i) => `<h3>Dia ${i + 1} · ${esc(d.title)}</h3><p>${md(d.goal)}</p><ul class="tick">${d.tasks.map(t => `<li>☐ ${md(t.t)}</li>`).join('')}</ul>`).join('')}</div>`;
+  if (k === 'faq') return `<div class="pg">${h2('Perguntas frequentes')}${D.faq.map(f => `<p><b>${esc(f.q)}</b><br>${md(f.a)}</p>`).join('')}</div>`;
+  if (k === 'glossario') return `<div class="pg">${h2('Glossário')}<dl>${D.glossary.slice().sort((a, b) => a.t.localeCompare(b.t, 'pt-BR')).map(g => `<dt><b>${esc(g.t)}</b></dt><dd>${md(g.d)}</dd>`).join('')}</dl></div>`;
+  if (k === 'problemas') return `<div class="pg">${h2('Resolver problemas')}${D.trouble.map(t => `<h3>${esc(t.s)}</h3><ol>${t.steps.map(s => `<li>${md(s)}</li>`).join('')}</ol>`).join('')}</div>`;
+  if (k === 'certificado') return certHTML();
+  return '';
+}
+function certHTML() { const nm = st.params.name.trim() || '______________________________'; return `<div class="pg cert"><h1>Certificado de leitura da cartilha</h1><p>Certifico que</p><h2>${esc(nm)}</h2><p>concluiu a leitura da cartilha <b>${esc(D.brand)} — ${esc(D.name)}</b> e atingiu ${prog().best}% no teste de compreensão, em ${fmtDay(Date.now())}.</p><p class="small">Documento autodeclarado, gerado localmente neste aparelho, sem validade oficial. Não certifica conhecimento do conteúdo do curso.</p><p class="small">© Carlos Alberto Reis 2026</p></div>`; }
+function doPrint(parts) { $('#printArea').innerHTML = parts.map(printSection).join(''); setTimeout(() => window.print(), 80); }
+function vImprimir() {
+  const P = ui.print, ready = certReady();
+  return `<h2 class="sec">🖨️ Imprimir ou salvar em PDF</h2><p class="muted">Escolha as partes. Na janela de impressão, selecione o destino <b>“Salvar como PDF”</b> para gerar um arquivo.</p>
+  <div class="card">${[['capa', 'Capa'], ['instalar', 'Baixar e abrir o app'], ['tour', 'Tour das telas'], ['plano', 'Plano de estudo (com caixinhas para marcar à caneta)'], ['faq', 'Perguntas frequentes'], ['glossario', 'Glossário'], ['problemas', 'Resolver problemas']].map(([k, l]) => `<label class="inline" style="display:flex;margin:.35rem 0"><input type="checkbox" data-in="print" data-k="${k}" ${P[k] ? 'checked' : ''}> ${l}</label>`).join('')}<div class="row" style="margin-top:.8rem">${btn('print', '🖨 Imprimir / salvar PDF', { cls: 'primary big' })}${btn('print-all', 'Marcar tudo', { cls: 'small' })}${btn('print-none', 'Desmarcar tudo', { cls: 'small' })}</div></div>
+  <div class="card" style="margin-top:1rem"><h3>🎓 Certificado de leitura</h3><p class="muted small">Liberado quando você marca todas as telas do tour como lidas e atinge 70% no teste. É um registro pessoal de estudo, sem validade oficial.</p>${ready ? `<div class="row"><input type="text" data-param="name" value="${esc(st.params.name)}" placeholder="Seu nome" maxlength="80" style="max-width:320px" aria-label="Seu nome">${btn('print-cert', '🎓 Imprimir certificado', { cls: 'primary' })}</div>` : `<p>${prog().tour}/${prog().tourTot} telas lidas · melhor teste ${prog().best}%. ${btn('go', 'Ver o que falta', { cls: 'small', d: { tab: 'inicio' } })}</p>`}</div>`;
+}
+function vSobre() {
+  return `<h2 class="sec">❤️ Sobre & Apoio</h2><div class="card"><h3><span class="acr">${esc(D.brand)}</span> — ${esc(D.name)} · Cartilha do aluno</h3><p>${md(D.about)}</p><p class="small muted">Versão ${VERSION} · motor ${wasm ? 'WebAssembly' : 'JavaScript'} · arquivo único (HTML, CSS, JavaScript, JSON e WebAssembly), funciona sem internet.</p></div>
+  <div class="card" style="margin-top:1rem"><h3>Apoie o projeto</h3><div class="pix"><span>Chave Pix:</span><code>${PIX}</code>${btn('copy-pix', '📋 Copiar chave', { cls: 'small primary' })}</div><p class="small muted">O app do curso e esta cartilha são gratuitos e publicados no GitHub para qualquer pessoa. O apoio é totalmente voluntário e ajuda a manter e criar novos cursos. Obrigado! 💚</p><p class="small muted" style="margin-bottom:0">© Carlos Alberto Reis 2026 — todos os direitos reservados.</p></div>
+  <div class="card" style="margin-top:1rem"><h3>Atalhos úteis</h3><ul><li>Toque ou clique nas abas no topo para navegar; no celular, deslize a barra de abas para o lado.</li><li><kbd>Ctrl</kbd> + <kbd>+</kbd> / <kbd>−</kbd> aumenta ou diminui o zoom da página (no celular, use o gesto de pinça).</li><li><kbd>Esc</kbd> fecha as janelas de confirmação.</li></ul></div>`;
+}
+
+/* ============================================================ EVENTOS */
+function copyText(text) {
+  const fb = () => { const ta = document.createElement('textarea'); ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.appendChild(ta); ta.select(); let ok = false; try { ok = document.execCommand('copy'); } catch (e) { ok = false; } ta.remove(); toast(ok ? 'Copiado: ' + text : 'Não foi possível copiar. Copie manualmente: ' + text, ok ? '' : 'err'); };
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(() => toast('Copiado: ' + text), fb); else fb();
+}
+function applyNewState(ns) { st = ns; applyParams(); saveNow(); }
+document.addEventListener('click', async e => {
+  const el = e.target.closest('[data-act]'); if (!el || el.disabled) return; const a = el.dataset.act, d = el.dataset;
+  switch (a) {
+    case 'tab': go(d.tab); window.scrollTo(0, 0); break;
+    case 'go': go(d.tab, d.sub || '', d.arg || ''); window.scrollTo(0, 0); break;
+    case 'theme': st.params.theme = { auto: 'light', light: 'dark', dark: 'auto' }[st.params.theme] || 'auto'; applyParams(); commit(false); toast('Tema: ' + { auto: 'automático', light: 'claro', dark: 'escuro' }[st.params.theme]); if (route.tab === 'params') render(); break;
+    case 'quick-save': saveNow(); toast('Salvo!'); break;
+    case 'quick-backup': case 'backup-export': download(`cartilha-${slug(D.brand)}-backup-${dayStamp()}.json`, makeBackup(), 'application/json'); toast('Backup baixado.'); break;
+    case 'copy-pix': copyText(PIX); break;
+    case 'tour': go('tour', d.id); window.scrollTo(0, 0); break;
+    case 'tour-read': st.read['t.' + d.id] = !st.read['t.' + d.id]; commit(); render(); break;
+    case 'plan-reset': if (await confirmDlg('Desmarcar todas as tarefas do plano?', { ok: 'Desmarcar' })) { st.plan = {}; commit(); render(); } break;
+    case 'task-add': { const el2 = $('#myTask'), t = el2.value.trim(); if (!t) { toast('Digite a tarefa.', 'err'); break; } if (el2.dataset.edit) { const x = st.myTasks.find(i => i.id === el2.dataset.edit); if (x) x.t = t; } else st.myTasks.push({ id: uid(), t }); commit(); render(); break; }
+    case 'task-clear': { const i = $('#myTask'); i.value = ''; delete i.dataset.edit; i.focus(); break; }
+    case 'task-edit': { const x = st.myTasks.find(i => i.id === d.id); if (x) { const i = $('#myTask'); i.value = x.t; i.dataset.edit = x.id; i.focus(); toast('Edite o texto e clique em Adicionar para salvar.'); } break; }
+    case 'task-del': if (await confirmDlg('Excluir esta tarefa?')) { st.myTasks = st.myTasks.filter(i => i.id !== d.id); delete st.plan['my.' + d.id]; commit(); render(); } break;
+    case 'open-result': ui.q = ''; go(d.tab, d.sub || '', d.arg || ''); window.scrollTo(0, 0); break;
+    case 'gq-clear': ui.q = ''; render(); break;
+    case 'gl-letter': ui.glLetter = d.l; render(); break;
+    case 'quiz-start': { const qs = shuffle(allQuestions()).map(q => ({ q: q.q, why: q.why, opts: shuffle(q.o.map((t, i) => ({ t, ok: i === 0 }))) })); ui.quiz = { qs, i: 0, hits: 0, picked: null, done: false }; render(); break; }
+    case 'quiz-pick': { const Q = ui.quiz; if (Q.picked != null) break; Q.picked = num(d.i, 0); if (Q.qs[Q.i].opts[Q.picked].ok) Q.hits++; render(); break; }
+    case 'quiz-next': { const Q = ui.quiz; if (Q.i + 1 < Q.qs.length) { Q.i++; Q.picked = null; } else { Q.done = true; st.quizHist.push({ ts: Date.now(), hits: Q.hits, total: Q.qs.length }); st.quizHist = st.quizHist.slice(-60); commit(); } render(); break; }
+    case 'quiz-close': ui.quiz = null; render(); break;
+    case 'hist-clear': if (await confirmDlg('Limpar o histórico do teste?', { ok: 'Limpar' })) { st.quizHist = []; commit(); render(); } break;
+    case 'myq-save': { const f = ui.qf, q = f.q.trim(), o = [f.o1, f.o2, f.o3].map(s => s.trim()).filter(Boolean); if (!q || o.length < 2) { toast('Preencha a pergunta, a resposta correta e ao menos uma errada.', 'err'); break; } if (ui.qEdit) { const x = st.myq.find(i => i.id === ui.qEdit); if (x) Object.assign(x, { q, o, why: f.why.trim() }); } else st.myq.push({ id: uid(), q, o, why: f.why.trim() }); ui.qEdit = null; ui.qf = { q: '', o1: '', o2: '', o3: '', why: '' }; commit(); render(); toast('Pergunta salva.'); break; }
+    case 'myq-clear': ui.qf = { q: '', o1: '', o2: '', o3: '', why: '' }; render(); break;
+    case 'myq-cancel': ui.qEdit = null; ui.qf = { q: '', o1: '', o2: '', o3: '', why: '' }; render(); break;
+    case 'myq-edit': { const x = st.myq.find(i => i.id === d.id); if (x) { ui.qEdit = x.id; ui.qf = { q: x.q, o1: x.o[0] || '', o2: x.o[1] || '', o3: x.o[2] || '', why: x.why }; render(); } break; }
+    case 'myq-del': if (await confirmDlg('Excluir esta pergunta?')) { st.myq = st.myq.filter(i => i.id !== d.id); commit(); render(); } break;
+    case 'myq-delall': if (await confirmDlg('Excluir TODAS as suas perguntas?', { typed: 'APAGAR', ok: 'Excluir tudo' })) { takeSnapshot('antes de excluir perguntas'); st.myq = []; commit(); render(); } break;
+    case 'note-save': { const f = ui.nf; if (!f.title.trim() && !f.text.trim()) { toast('Escreva um título ou um texto.', 'err'); break; } if (ui.nEdit) { const x = st.notes.find(i => i.id === ui.nEdit); if (x) Object.assign(x, { title: f.title.trim(), tag: f.tag, text: f.text, ts: Date.now() }); } else st.notes.push({ id: uid(), ts: Date.now(), title: f.title.trim(), tag: f.tag, text: f.text }); ui.nEdit = null; ui.nf = { title: '', tag: f.tag, text: '' }; commit(); render(); toast('Anotação salva.'); break; }
+    case 'note-clear': ui.nf = { title: '', tag: ui.nf.tag, text: '' }; render(); break;
+    case 'note-cancel': ui.nEdit = null; ui.nf = { title: '', tag: 'nota', text: '' }; render(); break;
+    case 'note-edit': { const x = st.notes.find(i => i.id === d.id); if (x) { ui.nEdit = x.id; ui.nf = { title: x.title, tag: x.tag, text: x.text }; render(); window.scrollTo(0, 0); } break; }
+    case 'note-del': if (await confirmDlg('Excluir esta anotação?')) { st.notes = st.notes.filter(i => i.id !== d.id); if (ui.nEdit === d.id) ui.nEdit = null; commit(); render(); } break;
+    case 'notes-delall': if (await confirmDlg('Excluir TODAS as anotações?', { typed: 'APAGAR', ok: 'Excluir tudo' })) { takeSnapshot('antes de excluir anotações'); st.notes = []; commit(); render(); } break;
+    case 'notes-txt': download(`caderno-${slug(D.brand)}-${dayStamp()}.txt`, st.notes.slice().sort((a, b) => a.ts - b.ts).map(n => `${n.title || 'Sem título'} [${TAGS[n.tag]}] — ${fmtDate(n.ts)}\n${n.text}\n`).join('\n----\n\n')); break;
+    case 'notes-csv': download(`caderno-${slug(D.brand)}-${dayStamp()}.csv`, 'data;tipo;titulo;texto\n' + st.notes.map(n => [new Date(n.ts).toISOString(), n.tag, n.title, n.text].map(csvCell).join(';')).join('\n'), 'text/csv;charset=utf-8'); break;
+    case 'params-reset': if (await confirmDlg('Restaurar todos os parâmetros ao padrão?', { ok: 'Restaurar' })) { st.params = Object.assign({}, DEFAULT_PARAMS); applyParams(); commit(); render(); } break;
+    case 'save-now': saveNow(); toast('Estado salvo.'); render(); break;
+    case 'backup-import': { const f = $('#fileImport'); f.value = ''; f.click(); break; }
+    case 'snap-new': takeSnapshot('manual'); toast('Ponto de restauração criado.'); render(); break;
+    case 'snap-del': store.set(SNAPKEY, JSON.stringify(getSnaps().filter(x => x.id !== d.id))); render(); break;
+    case 'snap-restore': { const sn = getSnaps().find(x => x.id === d.id); if (!sn || !await confirmDlg('Restaurar este ponto? O estado atual será guardado como novo ponto antes.', { ok: 'Restaurar' })) break; try { const ns = sanitize(JSON.parse(sn.data)); takeSnapshot('antes de restaurar'); applyNewState(ns); toast('Ponto restaurado.'); render(); } catch (err) { toast('Ponto corrompido.', 'err'); } break; }
+    case 'reset-partial': { const sel = RESET_PARTS.filter(([k]) => ui.reset[k]); if (!sel.length) { toast('Marque ao menos uma opção.', 'err'); break; } if (!await confirmDlg('Apagar: ' + sel.map(x => x[1]).join('; ') + '?', { ok: 'Apagar' })) break; takeSnapshot('antes do reset parcial'); sel.forEach(([, , fn]) => fn(st)); ui.reset = {}; ui.quiz = null; applyParams(); saveNow(); toast('Reset parcial concluído.'); render(); break; }
+    case 'reset-all': { if (!await confirmDlg('Apagar TUDO desta cartilha (progresso, anotações, perguntas, parâmetros e pontos de restauração)?', { typed: 'RESETAR', ok: 'Reset geral' })) break; st = defaults(); store.del(SNAPKEY); ui.quiz = null; applyParams(); saveNow(); toast('Reset geral concluído.'); go('inicio'); break; }
+    case 'selftest': { const r = selfTest(), o = $('#selftestOut'); if (o) { o.textContent = r.text; o.style.color = r.ok ? 'var(--ok)' : 'var(--bad)'; } break; }
+    case 'print': { const parts = Object.keys(ui.print).filter(k => ui.print[k]); if (!parts.length) { toast('Marque ao menos uma parte.', 'err'); break; } doPrint(parts); break; }
+    case 'print-all': Object.keys(ui.print).forEach(k => ui.print[k] = true); render(); break;
+    case 'print-none': Object.keys(ui.print).forEach(k => ui.print[k] = false); render(); break;
+    case 'print-cert': doPrint(['certificado']); break;
+  }
+});
+document.addEventListener('input', e => {
+  const el = e.target, k = el.dataset ? el.dataset.in : null;
+  if (el.dataset && el.dataset.param) { if (el.type === 'range' || el.type === 'text') paramChange(el); return; }
+  if (!k) return;
+  switch (k) {
+    case 'gq': ui.q = el.value; { const b = $('#duvBody'); if (b) { const sub = ['faq', 'glossario', 'problemas'].includes(route.sub) ? route.sub : 'faq', q = ui.q.trim(); if (!q) render(); else { const r = searchAll(q); b.innerHTML = r.length ? `<p class="muted small">${r.length} resultado(s) para “${esc(q)}”</p>${r.map(x => `<div class="item"><div class="body"><span class="pill">${x.kind}</span> <b>${esc(x.title)}</b><div class="small muted">${esc(String(x.snippet).slice(0, 160))}${String(x.snippet).length > 160 ? '…' : ''}</div></div><div class="acts">${btn('open-result', 'Abrir', { cls: 'small', d: { tab: x.to.tab, sub: x.to.sub || '', arg: x.to.arg || '' } })}</div></div>`).join('')}` : '<div class="empty">Nada encontrado. Tente outra palavra ou veja o glossário.</div>'; $$('.sub button').forEach(bn => bn.setAttribute('aria-selected', 'false')); } } } break;
+    case 'qf-q': ui.qf.q = el.value; break; case 'qf-o1': ui.qf.o1 = el.value; break; case 'qf-o2': ui.qf.o2 = el.value; break; case 'qf-o3': ui.qf.o3 = el.value; break; case 'qf-why': ui.qf.why = el.value; break;
+    case 'nf-title': ui.nf.title = el.value; break; case 'nf-text': ui.nf.text = el.value; break;
+    case 'nq': ui.nQ = el.value; { const l = $('#noteList'); if (l) l.innerHTML = noteListHTML(); } break;
+  }
+});
+function paramChange(el) {
+  const k = el.dataset.param; let v; if (el.type === 'checkbox') v = el.checked; else if (el.type === 'range' || el.type === 'number') v = num(el.value, DEFAULT_PARAMS[k]); else v = el.value;
+  if (k === 'snapEvery') v = clamp(Math.round(v), 2, 100); if (k === 'name') v = String(v).slice(0, 80);
+  st.params[k] = v; applyParams(); commit(false);
+  if (k === 'fontSize') { const l = $('#fsVal'); if (l) l.textContent = v + ' px'; }
+  if (k === 'theme' || k === 'contrast') render();
+}
+document.addEventListener('change', e => {
+  const el = e.target, k = el.dataset ? el.dataset.in : null;
+  if (el.dataset && el.dataset.param) { paramChange(el); return; }
+  if (!k) return;
+  switch (k) {
+    case 'read': st.read[el.dataset.k] = el.checked; commit(); render(); break;
+    case 'plan': st.plan[el.dataset.k] = el.checked; commit(); render(); break;
+    case 'nf-tag': ui.nf.tag = el.value; break;
+    case 'ntag': ui.nTag = el.value; { const l = $('#noteList'); if (l) l.innerHTML = noteListHTML(); } break;
+    case 'print': ui.print[el.dataset.k] = el.checked; break;
+    case 'reset-part': ui.reset[el.dataset.k] = el.checked; break;
+    case 'imp': ui.imp.how = el.value; break;
+  }
+});
+$('#fileImport').addEventListener('change', async e => {
+  const f = e.target.files && e.target.files[0]; if (!f) return; if (f.size > 20 * 1024 * 1024) { toast('Arquivo grande demais.', 'err'); return; }
+  let obj; try { obj = JSON.parse(await f.text()); } catch (err) { toast('Arquivo inválido: não é JSON.', 'err'); return; }
+  if (!obj || obj.app !== 'CARTILHA-' + D.brand || !obj.data || typeof obj.data !== 'object') { toast('Este arquivo não é um backup desta cartilha (' + D.brand + ').', 'err'); return; }
+  const sum = fnv(JSON.stringify(obj.data)).toString(16);
+  if (obj.checksum && obj.checksum !== sum && !await confirmDlg('A verificação de integridade não confere (o arquivo pode ter sido editado). Importar mesmo assim?', { ok: 'Importar' })) return;
+  const how = ui.imp.how, inc = sanitize(obj.data);
+  if (!await confirmDlg(how === 'merge' ? 'Mesclar este backup com os dados atuais?' : 'Substituir TODOS os dados atuais por este backup? (um ponto de restauração será criado)', { ok: how === 'merge' ? 'Mesclar' : 'Substituir', danger: how !== 'merge' })) return;
+  takeSnapshot('antes de importar'); applyNewState(how === 'merge' ? sanitize(mergeState(st, inc)) : inc); ui.quiz = null; toast('Backup importado.'); render();
+});
+document.addEventListener('keydown', e => {
+  if (e.key === '/' && !['INPUT', 'TEXTAREA', 'SELECT'].includes(e.target.tagName) && !$('.overlay')) { e.preventDefault(); go('duvidas', 'faq'); setTimeout(() => { const g = $('#gq'); if (g) g.focus(); }, 30); }
+});
+window.addEventListener('hashchange', () => { parseHash(); st.flags.last = route.tab; render(); window.scrollTo(0, 0); });
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') saveNow(); });
+window.addEventListener('pagehide', () => { try { saveNow(); } catch (e) { /* ignore */ } });
+window.addEventListener('afterprint', () => { $('#printArea').innerHTML = ''; });
+async function boot() {
+  applyParams(); await initWasm(); parseHash(); render();
+  window.__CART = { get st() { return st; }, set st(v) { st = v; }, D, ui, route, go, render, prog, searchAll, matchScore, norm, lev, jsLev, fnv, selfTest, makeBackup, sanitize, mergeState, getSnaps, takeSnapshot, saveNow, wasmActive: () => !!wasm, allQuestions, certReady, printSection, planTasks, defaults };
+  window.__CART_READY = true;
+}
+boot();
+
+})();
+</script>
+</body>
+</html>
